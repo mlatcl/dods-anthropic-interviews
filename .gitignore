@@ -109,6 +109,7 @@ _data/corpus/*
 **/_embed_cache.parquet
 **/_listing_scores.yml
 **/_validation_cache.yml
+**/_linked_cache.yml
 **/*_cache.yml.gz
 
 **/.ipynb_checkpoints/

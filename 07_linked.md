@@ -39,6 +39,18 @@ chunks:
   directory: _data/corpus
   index: unit_id
 
+# Linked writes links on the inherited corpus row; Save explodes them.
+cache:
+  type: yaml
+  filename: _linked_cache.yml
+  directory: _data/07_linked
+  index: Name
+  strict_columns: false
+  columns:
+    - links
+    - n_links
+    - n_verified
+
 output:
   type: parquet
   filename: links.parquet

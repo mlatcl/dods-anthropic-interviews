@@ -10,7 +10,7 @@ from typing import Any, Callable, Dict, List, Optional, Sequence
 import numpy as np
 import pandas as pd
 
-from _compute._candidate import Spec, candidate, clean_str
+from _compute._candidate import Spec, candidate, clean_str, is_missing_scalar
 from _compute.access import SECTIONS, SECTION_KEYS, segment_interview
 from _compute.arrays import as_plain_list, flag
 from _compute.extract import PRODUCT_WORDS, find_term
@@ -236,7 +236,11 @@ def score_linked_validation(
     link_is_real: Sequence[Any] = (),
     n_missed_links: Any = 0,
 ) -> Dict[str, Any]:
-    judged_flags = [str(v).strip() for v in link_is_real if str(v).strip()]
+    judged_flags = [
+        str(v).strip()
+        for v in link_is_real
+        if not is_missing_scalar(v) and str(v).strip()
+    ]
     yes = [v.lower().startswith("y") for v in judged_flags]
     tp = int(sum(yes))
     judged = int(len(judged_flags))
