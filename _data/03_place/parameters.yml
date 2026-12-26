@@ -1,0 +1,3 @@
+- index: anthropic-interviews-v1
+  place_rule: kmeans
+  far_quantile: 0.05

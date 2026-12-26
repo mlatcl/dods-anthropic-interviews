@@ -1,0 +1,5 @@
+- index: anthropic-interviews-v1
+  quotes_per_cluster: 5
+  quotes_exclude_warnings: true
+  quote_max_words: 80
+  far_n_groups: 10

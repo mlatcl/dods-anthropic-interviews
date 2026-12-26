@@ -1,0 +1,6 @@
+- index: anthropic-interviews-v1
+  min_answer_words: 3
+  sample_per_country: 0
+  sample_seed: 42
+  include_question: true
+  chunk_char_cap: 8000

@@ -1,0 +1,5 @@
+- Name: transcripts
+  local_file: files/transcripts.parquet
+  bytes: 0
+  n_interviews: 0
+  status: missing

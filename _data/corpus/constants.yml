@@ -1,0 +1,17 @@
+# Frozen corpus facts (lynguine constants store). Not editable in the review UI.
+# Stage knobs live in each stage's parameters.yml and flow downstream via inherit.
+- index: anthropic-interviews-v1
+  files_directory: files
+  files_glob: "transcripts.parquet"
+  dataset_url: https://www.anthropic.com/institute/your-thoughts-on-ai/download/
+  dataset_license: CC-BY-4.0
+  extract_sentinel_concern: NO_CONCERN
+  extract_sentinel_benefit: NO_BENEFIT
+  countries: GB
+  languages: en
+  n_paper_reports: 71
+  primary_k: 75
+  kmeans_seed: 42
+  paper_study: ../dods-pub-dialogue
+  paper_index: pub-dialogue-v1
+  paper_directory: _data/paper

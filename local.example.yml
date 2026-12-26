@@ -1,0 +1,11 @@
+# Copy to local.yml (gitignored). Paths and API keys for local runs.
+# Transcripts, quotes, and paper snapshots stay off git.
+
+openai_api_key: REPLACE_ME
+files_directory: files
+transcripts_path: files/transcripts.parquet
+
+# Sibling checkout that owns the paper stores. 00_themes copies frozen
+# stores from here into _data/paper/; later stages never open this path.
+paper_study: ../dods-pub-dialogue
+paper_index: pub-dialogue-v1

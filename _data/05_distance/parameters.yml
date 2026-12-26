@@ -1,0 +1,5 @@
+- index: anthropic-interviews-v1
+  pseudo_doc_size: 50
+  min_phrases_per_doc: 50
+  n_perm: 999
+  distance_seed: 42

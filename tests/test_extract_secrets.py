@@ -41,5 +41,8 @@ def test_no_keys_in_repo():
     pat = re.compile(r"sk-(proj-)?[A-Za-z0-9_\-]{20,}|sk-ant-[A-Za-z0-9_\-]{20,}")
     for p in root.rglob("*"):
         if p.is_file() and p.suffix in {".py", ".ipynb", ".yml", ".yaml", ".md", ".toml", ".json"} \
-                and not any(part in {"results", "data", ".git"} for part in p.parts):
+                and not any(part in {
+                "results", "data", ".git", ".venv", ".venv-vibesafe", ".venv-test",
+                "__pycache__", ".pytest_cache", "node_modules",
+            } for part in p.parts):
             assert not pat.search(p.read_text(errors="ignore")), f"possible API key in {p}"

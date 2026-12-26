@@ -1,0 +1,172 @@
+"""Fixture tests for the CIP-0001 interview DODS chain."""
+
+from __future__ import annotations
+
+import hashlib
+import re
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+import pytest
+import yaml
+
+from _compute.access import (
+    SECTION_KEYS,
+    build_units,
+    coverage_from_chunks,
+    segment_interview,
+)
+from _compute.extract import filter_product_phrases, find_term, PRODUCT_WORDS
+from _compute.place import assign_one, place_back_arrays
+from tests.test_access import GUIDE, make_interview
+
+ROOT = Path(__file__).resolve().parents[1]
+PAPER = Path("/Users/neil/mlatcl/dods-pub-dialogue/_data/corpus")
+
+
+def test_segment_fixture_finds_nine_sections():
+    segs = segment_interview(make_interview())
+    assert [s["section"] for s in segs] == SECTION_KEYS
+    interviews = pd.DataFrame([{
+        "id": "iv1",
+        "country": "GB",
+        "language": "en",
+        "turns": make_interview(),
+        "content_warnings": [],
+    }])
+    units = build_units(interviews, min_answer_words=3, include_question=True, max_chars=8000)
+    assert units
+    assert units[0]["text"].startswith("Question:")
+    assert {u["section"] for u in units} == set(SECTION_KEYS)
+
+
+def test_coverage_reports_all_section_keys():
+    interviews = pd.DataFrame([{
+        "id": "iv1",
+        "country": "GB",
+        "language": "en",
+        "turns": make_interview(),
+        "content_warnings": [],
+    }])
+    units = build_units(interviews)
+    result = coverage_from_chunks(
+        [u["interview_id"] for u in units],
+        [u["section"] for u in units],
+        [u["interview_short_skips"] for u in units],
+        [u["interview_n_sections"] for u in units],
+        [u["content_warnings"] for u in units],
+        [u["interview_sections"] for u in units],
+    )
+    assert result["n_interviews"] == 1
+    assert set(result["section_found_rates"]) == set(SECTION_KEYS)
+    assert all(rate == 1.0 for rate in result["section_found_rates"].values())
+
+
+def test_product_filter_drops_named_products():
+    kept = filter_product_phrases(
+        [{"phrase": "loss of meaningful work"}, {"phrase": "Claude makes me lazy"}],
+        PRODUCT_WORDS,
+    )
+    assert [row["phrase"] for row in kept] == ["loss of meaningful work"]
+    assert find_term("using ChatGPT at work", PRODUCT_WORDS) == "chatgpt"
+
+
+def test_extract_parameters_match_paper_plus_product_words():
+    interview = yaml.safe_load((ROOT / "_data/02_extract/parameters.yml").read_text())[0]
+    paper = yaml.safe_load(
+        Path("/Users/neil/mlatcl/dods-pub-dialogue/_data/02_extract/parameters.yml").read_text()
+    )[0]
+    for key in (
+        "extract_model",
+        "extract_temperature",
+        "extract_min_words",
+        "extract_max_words",
+        "max_items",
+        "extraction_text_char_cap",
+        "prompt_variant",
+        "tech_words",
+    ):
+        assert interview[key] == paper[key], key
+    assert interview["extract_temperature"] == 0
+    assert interview["extraction_text_char_cap"] == 8000
+    assert "claude" in interview["product_words"]
+    embed_i = yaml.safe_load((ROOT / "_data/02_embed/parameters.yml").read_text())[0]
+    embed_p = yaml.safe_load(
+        Path("/Users/neil/mlatcl/dods-pub-dialogue/_data/02_embed/parameters.yml").read_text()
+    )[0]
+    assert embed_i["embedding_model"] == embed_p["embedding_model"]
+    assert embed_i["l2_normalise"] == embed_p["l2_normalise"]
+
+
+def test_privacy_tracked_files_have_no_secrets_or_quotes():
+    tracked = []
+    git = ROOT / ".git"
+    if git.exists():
+        import subprocess
+
+        tracked = subprocess.check_output(["git", "-C", str(ROOT), "ls-files"], text=True).splitlines()
+    banned_names = {"transcripts.parquet", "quotes.yml", "links.parquet"}
+    for rel in tracked:
+        name = Path(rel).name
+        assert name not in banned_names, rel
+        path = ROOT / rel
+        if path.suffix.lower() in {".md", ".yml", ".py", ".txt", ".html"} and path.is_file():
+            text = path.read_text(encoding="utf-8", errors="ignore")
+            assert re.search(r"sk-(proj-)?[A-Za-z0-9_\-]{20,}|sk-ant-[A-Za-z0-9_\-]{20,}", text) is None, rel
+            assert "OPENAI_API_KEY=" not in text
+
+
+@pytest.mark.skipif(not (PAPER / "codebook.parquet").is_file(), reason="paper stores missing")
+def test_place_back_on_paper_stores():
+    codebook = pd.read_parquet(PAPER / "codebook.parquet").iloc[0]
+    phrases = pd.read_parquet(PAPER / "phrases.parquet")
+    result = place_back_arrays(
+        phrases["embedding"].tolist(),
+        phrases["kind"].tolist(),
+        list(codebook["cluster_ids"]),
+        list(codebook["kinds"]),
+        codebook["concern_centroids"],
+        codebook["benefit_centroids"],
+    )
+    assert result["place_back_n"] == len(phrases)
+    assert result["place_back_agreement"] == 1.0
+    assert result["place_back_ok"] is True
+
+
+def test_snapshot_hash_helper_detects_mutation(tmp_path):
+    from _compute.arrays import sha256_file
+
+    path = tmp_path / "codebook.bin"
+    path.write_bytes(b"abc")
+    first = sha256_file(path)
+    path.write_bytes(b"abd")
+    assert sha256_file(path) != first
+    assert first == hashlib.sha256(b"abc").hexdigest()
+
+
+def test_assert_snapshot_rejects_mutated_file(tmp_path, monkeypatch):
+    from _compute.arrays import sha256_file
+    from _compute.place import assert_paper_snapshot
+
+    dest = tmp_path / "_data" / "paper"
+    dest.mkdir(parents=True)
+    codebook = dest / "codebook.parquet"
+    codebook.write_bytes(b"frozen-codebook")
+    monkeypatch.setattr("_compute.place.STUDY_ROOT", tmp_path)
+    hashes = {"codebook.parquet": sha256_file(codebook)}
+    assert assert_paper_snapshot("_data/paper", hashes) is True
+    codebook.write_bytes(b"mutated-codebook")
+    with pytest.raises(ValueError, match="hash mismatch"):
+        assert_paper_snapshot("_data/paper", hashes)
+
+
+def test_assign_one_picks_nearest_centroid():
+    centroids = np.eye(3)
+    cluster_id, similarity, best, second = assign_one(
+        [0.0, 1.0, 0.0], centroids, rule="cosine"
+    )
+    assert cluster_id == 1
+    assert best == pytest.approx(1.0)
+    assert similarity == pytest.approx(1.0)
+    assert second < best

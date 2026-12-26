@@ -1,0 +1,20 @@
+- Name: corpus
+  paper_commit: d8fabea2ae9c4951e1e6055b6e12c3c1224936bf
+  snapshot_index: pub-dialogue-v1
+  snapshot_k: 75
+  snapshot_n_reports: 71
+  prompt_variant: A_current
+  extract_temperature: 0.0
+  embedding_model: text-embedding-3-large
+  paper_hashes:
+    extract_parameters.yml: 185ed01dee2f0eb6dddda1ace9fb8428db586517d165ac50793a8f27f8995e60
+    embed_parameters.yml: bdaf8d58eabb510bcabad36eb8528c892f331759c91716c07d63069c54e7f0b1
+    phrases.parquet: a9046e960b79846e507f1480dc0e31527cb598b96232244fac88712c5c484201
+    codebook.parquet: f73d87852210c762364d2a8244e3c3c44acec24990d5cac09d21f0bbe8155cc6
+    lenses.yml: 48c929822009e4aa00b075af0055d92f5c643c18bfa30e9ecb69d0bbd90fd457
+    shared_structure.yml: 7f4bce4fe77c18b2a91224a7e29ca35047b473dd9ea7ff94084a22ace32e79a6
+    document_distance.yml: 7b2d896d59cc6a36e744d9d4d68f86cf2299eaa6799550b88e20df51ca6cea70
+    emd.py: 5bee5b3be0bf06f8635f822e09a5a8d13daa16b812500cd77c65ec51e1b97a5a
+    study_emd.py: 5bee5b3be0bf06f8635f822e09a5a8d13daa16b812500cd77c65ec51e1b97a5a
+  snapshot_ok: true
+  snapshot_note: copied

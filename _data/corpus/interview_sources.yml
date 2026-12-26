@@ -1,0 +1,7 @@
+# Input store for 00_fetch: the interview release, never committed.
+- Name: transcripts
+  filename: transcripts.parquet
+  kind: parquet
+  source_url: https://www.anthropic.com/institute/your-thoughts-on-ai/download/
+  dataset_license: CC-BY-4.0
+  notes: "Anthropic Your thoughts on AI, CC BY 4.0. Place the file in files/."

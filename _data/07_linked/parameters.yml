@@ -1,0 +1,4 @@
+- index: anthropic-interviews-v1
+  linked_model: gpt-4o-mini
+  linked_temperature: 0
+  linked_max_chars: 14000

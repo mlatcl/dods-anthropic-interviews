@@ -1,0 +1,124 @@
+# VibeSafe System Files (Auto-added during installation)
+# These are VibeSafe infrastructure - not your project content
+
+# VibeSafe virtual environment (no trailing slash so worktree symlinks are ignored too)
+.venv-vibesafe
+
+# Backlog system files
+backlog/README.md
+backlog/task_template.md
+backlog/update_index.py
+backlog/index.md
+
+# CIP system files  
+cip/README.md
+cip/cip_template.md
+
+# CoE system files
+coe/README.md
+coe/coe_template.md
+
+# AI assistant context files (VibeSafe-managed, CIP-0012)
+.cursor/rules/
+.cursor/rules/project_tenet_*.mdc
+.github/copilot-instructions.md
+CLAUDE.md
+AGENTS.md
+
+# VibeSafe scripts and tools
+scripts/whats_next.py
+scripts/validate_vibesafe_structure.py
+install-whats-next.sh
+whats-next
+
+# VibeSafe templates directory (source files for VibeSafe development)
+templates/
+
+# AI-Requirements framework (VibeSafe-managed)
+ai-requirements/README.md
+ai-requirements/requirement_template.md
+ai-requirements/prompts/
+ai-requirements/patterns/
+ai-requirements/integrations/
+ai-requirements/examples/
+ai-requirements/guidance/
+
+# Tenets system files
+tenets/README.md
+tenets/tenet_template.md
+tenets/combine_tenets.py
+
+# VibeSafe documentation (system files)
+docs/whats_next_script.md
+docs/yaml_frontmatter_examples.md
+
+# VibeSafe requirements templates (user reqXXXX files stay tracked)
+requirements/README.md
+requirements/requirement_template.md
+
+# DODS study local state
+.DS_Store
+_site/
+.jekyll-cache/
+.jekyll-metadata
+.venv/
+.venv-test/
+__pycache__/
+*.pyc
+.llm_cache/
+*.db
+*.db-shm
+*.db-wal
+.env
+.env.*
+*.parquet
+lynguine.log
+referia-server.log
+
+# Local overlay
+local.yml
+config.local.yml
+
+# Interview release, quotes, and derived stores stay local
+files/transcripts.parquet
+files/*
+!files/.gitkeep
+!files/README.md
+data/
+results/
+themes/
+
+# Paper snapshots copied from a sibling dods-pub-dialogue checkout
+_data/paper/*
+!_data/paper/.gitkeep
+
+# Runtime corpus stores (keep constants, source manifest, and aggregate YAML)
+_data/corpus/*
+!_data/corpus/constants.yml
+!_data/corpus/interview_sources.yml
+!_data/corpus/interview_metadata.yml
+!_data/corpus/paper_snapshot.yml
+!_data/corpus/coverage.yml
+!_data/corpus/compare.yml
+!_data/corpus/interview_distance.yml
+
+# Per-stage caches
+**/_chunk_cache.yml.gz
+**/_extract_cache.yml.gz
+**/_extract_cache.parquet
+**/_embed_cache.parquet
+**/_listing_scores.yml
+**/_validation_cache.yml
+**/*_cache.yml.gz
+
+**/.ipynb_checkpoints/
+*.egg-info/
+.pytest_cache/
+
+# CIP-0030 data snapshots (referia snapshot)
+_snapshots/
+_runs/
+.referia-run/
+
+# referia CIP-002F variant folders
+_variants/

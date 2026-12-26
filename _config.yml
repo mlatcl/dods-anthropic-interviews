@@ -1,0 +1,54 @@
+# Jekyll-style site settings for this DODS study.
+# Referia reads `ghub` from this file and exposes the keys as constants
+# on every stage page. `referia.urls: permalink` addresses pages by YAML
+# permalink (e.g. 01_chunk.md → /01_chunk/).
+
+title: "Anthropic interviews — placement on frozen report themes"
+description: >
+  DODS study of Anthropic "Your thoughts on AI" interviews, extracted
+  with the dods-pub-dialogue settings and placed on that paper's frozen
+  clusters and lenses.
+url: https://mlatcl.github.io
+baseurl: /dods-anthropic-interviews
+repository: mlatcl/dods-anthropic-interviews
+github_username: mlatcl
+ghub:
+  edit: true
+  organization: mlatcl
+  repository: dods-anthropic-interviews
+  branch: main
+referia:
+  urls: permalink
+
+markdown: kramdown
+encoding: utf-8
+future: true
+exclude:
+  - README.md
+  - NOTEBOOKS.md
+  - GAP.md
+  - METHODS_MAP.md
+  - local.yml
+  - local.example.yml
+  - config.yml
+  - config.local.yml
+  - lynguine.log
+  - referia-server.log
+  - vendor
+  - Gemfile
+  - Gemfile.lock
+  - .github
+  - .bundle
+  - .jekyll-cache
+  - scripts
+  - _snapshots
+  - _runs
+  - tests
+  - pytest.ini
+  - pyproject.toml
+  - "**/parameters.yml"
+  - _data
+  - files
+  - notebooks
+  - dialogue_interviews
+  - "*.code-workspace"
