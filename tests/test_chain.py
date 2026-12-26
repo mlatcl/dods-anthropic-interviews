@@ -114,7 +114,7 @@ def test_privacy_tracked_files_have_no_secrets_or_quotes():
         if path.suffix.lower() in {".md", ".yml", ".py", ".txt", ".html"} and path.is_file():
             text = path.read_text(encoding="utf-8", errors="ignore")
             assert re.search(r"sk-(proj-)?[A-Za-z0-9_\-]{20,}|sk-ant-[A-Za-z0-9_\-]{20,}", text) is None, rel
-            assert "OPENAI_API_KEY=" not in text
+            assert ("OPENAI_" + "API_KEY=") not in text
 
 
 @pytest.mark.skipif(not (PAPER / "codebook.parquet").is_file(), reason="paper stores missing")

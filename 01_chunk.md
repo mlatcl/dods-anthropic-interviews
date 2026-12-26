@@ -44,6 +44,17 @@ parameters:
   index: index
   select: anthropic-interviews-v1
 
+# Segment writes units on the inherited source row; Save explodes them.
+cache:
+  type: yaml
+  filename: _chunk_cache.yml.gz
+  directory: _data/01_chunk
+  index: Name
+  compress: gzip
+  strict_columns: false
+  columns:
+    - units
+
 output:
   type: yaml
   filename: chunks.yml
