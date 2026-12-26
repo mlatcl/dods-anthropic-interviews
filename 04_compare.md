@@ -16,7 +16,6 @@ seq: 40
 inherit:
   directory: .
   filename: 03_place.md
-  along: output
   ignore:
     - viewer
     - cache

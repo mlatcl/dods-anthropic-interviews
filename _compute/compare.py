@@ -155,17 +155,17 @@ def assign_pseudo_documents(
     size: int = 50,
     seed: int = 42,
 ) -> pd.Series:
-    ids = pd.Series(list(interview_ids), name="interview_id")
-    ctry = pd.Series(list(countries), index=ids.index)
+    ids = pd.Series([str(v) for v in interview_ids], name="interview_id")
+    ctry = pd.Series([str(v) for v in countries], index=ids.index)
     rng = np.random.default_rng(seed)
-    out = pd.Series(index=ids.values, dtype=object, name="pseudo_doc")
+    mapping: dict[str, str] = {}
     for country, idx in ctry.groupby(ctry).groups.items():
         members = ids.loc[idx].drop_duplicates().to_numpy()
         rng.shuffle(members)
         n_docs = max(1, len(members) // max(int(size), 1))
         for j, member in enumerate(members):
-            out[member] = f"interviews_{country}_{(j % n_docs) + 1:03d}"
-    return out
+            mapping[str(member)] = f"interviews_{country}_{(j % n_docs) + 1:03d}"
+    return pd.Series(mapping, name="pseudo_doc")
 
 
 def project_mds(D_ref: np.ndarray, d_new: np.ndarray, n_components: int = 2) -> dict:

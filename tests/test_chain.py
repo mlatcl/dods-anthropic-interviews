@@ -18,6 +18,8 @@ from _compute.access import (
     segment_interview,
 )
 from _compute.extract import filter_product_phrases, find_term, PRODUCT_WORDS
+from _compute.compare import assign_pseudo_documents
+from _compute.linked import score_linked_validation
 from _compute.place import assign_one, place_back_arrays
 from tests.test_access import GUIDE, make_interview
 
@@ -159,6 +161,33 @@ def test_assert_snapshot_rejects_mutated_file(tmp_path, monkeypatch):
     codebook.write_bytes(b"mutated-codebook")
     with pytest.raises(ValueError, match="hash mismatch"):
         assert_paper_snapshot("_data/paper", hashes)
+
+
+def test_pseudo_documents_map_repeated_phrase_rows():
+    mapping = assign_pseudo_documents(
+        ["iv1", "iv1", "iv2", "iv2"],
+        ["GB", "GB", "GB", "GB"],
+        size=50,
+        seed=1,
+    )
+    assert mapping.index.is_unique
+    mapped = pd.Series(["iv1", "iv1", "iv2", "iv2"]).map(mapping)
+    assert mapped.notna().all()
+    assert mapped.iloc[0] == mapped.iloc[1]
+    assert set(mapping.index) == {"iv1", "iv2"}
+
+
+def test_validation_ignores_uncoded_missing_links():
+    empty = score_linked_validation([None, float("nan"), ""], n_missed_links=None)
+    assert empty["links_judged"] == 0
+    assert empty["true_links"] == 0
+    assert empty["precision"] != empty["precision"]
+    assert empty["recall"] != empty["recall"]
+    coded = score_linked_validation(["yes", "no", None, float("nan")], n_missed_links=1)
+    assert coded["links_judged"] == 2
+    assert coded["true_links"] == 1
+    assert coded["precision"] == pytest.approx(0.5)
+    assert coded["recall"] == pytest.approx(0.5)
 
 
 def test_assign_one_picks_nearest_centroid():
