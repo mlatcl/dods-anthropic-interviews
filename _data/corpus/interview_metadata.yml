@@ -1,5 +1,8 @@
 - Name: transcripts
   local_file: files/transcripts.parquet
-  bytes: 0
-  n_interviews: 0
-  status: missing
+  bytes: 273181505
+  n_interviews: 187098
+  status: present
+  fetched: 'yes'
+  sha256_fetched: c6a4adeccad7c77bf381f6081ddfc36222e8c66aa836340e70b9acd4529a6e70
+  retrieved: '2026-12-26'

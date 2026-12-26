@@ -74,7 +74,7 @@ output:
     - second_similarity
     - lens_id
     - place_rule_used
-    - snapshot_ok
+    - place_snapshot_ok
     - place_back_n
     - place_back_agreement
     - place_back_ok
@@ -104,10 +104,10 @@ review:
     field: _assert_snapshot
     args:
       description: Check snapshot hashes
-      target: snapshot_ok
+      target: place_snapshot_ok
       compute:
         function: assert_paper_snapshot
-        field: snapshot_ok
+        field: place_snapshot_ok
         refresh: true
         row_args:
           paper_directory: paper_directory
@@ -136,28 +136,6 @@ review:
           embedding: embedding
           kind: kind
           place_rule: place_rule
-        store_args:
-          concern_centroids:
-            store: paper_codebook
-            column: concern_centroids
-          benefit_centroids:
-            store: paper_codebook
-            column: benefit_centroids
-          concern_soft_weights:
-            store: paper_lenses
-            column: concern_soft_weights
-          benefit_soft_weights:
-            store: paper_lenses
-            column: benefit_soft_weights
-          paper_embeddings:
-            store: paper_phrases
-            column: embedding
-          paper_kinds:
-            store: paper_phrases
-            column: kind
-          paper_cluster_ids:
-            store: paper_codebook
-            column: cluster_ids
 
   - type: PopulateButton
     field: _place_back
@@ -175,25 +153,6 @@ review:
         refresh: true
         row_args:
           far_quantile: far_quantile
-        store_args:
-          paper_embeddings:
-            store: paper_phrases
-            column: embedding
-          paper_kinds:
-            store: paper_phrases
-            column: kind
-          paper_cluster_ids:
-            store: paper_codebook
-            column: cluster_ids
-          paper_codebook_kinds:
-            store: paper_codebook
-            column: kinds
-          concern_centroids:
-            store: paper_codebook
-            column: concern_centroids
-          benefit_centroids:
-            store: paper_codebook
-            column: benefit_centroids
 
   - type: SaveButton
 

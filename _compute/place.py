@@ -6,6 +6,8 @@ from pathlib import Path
 from typing import Any, Dict, Optional, Sequence, Tuple
 
 import numpy as np
+import pandas as pd
+import yaml
 
 from _compute._candidate import Spec, candidate, clean_str
 from _compute.access import STUDY_ROOT
@@ -18,6 +20,50 @@ from _compute.arrays import (
 )
 
 _RAW_CACHE: Dict[tuple, np.ndarray] = {}
+_PAPER_CACHE: Dict[str, Dict[str, Any]] = {}
+
+
+def _paper_dir(paper_directory: str = "_data/paper") -> Path:
+    return STUDY_ROOT / clean_str(paper_directory, "_data/paper")
+
+
+def load_paper_place_tables(paper_directory: str = "_data/paper") -> Dict[str, Any]:
+    """Load frozen paper arrays from the snapshotted sidecar files.
+
+    Passing 41k embeddings through ``store_args`` JSON-encodes every row
+    and exhausts memory. The place stage still declares the paper
+    sidecars; this loader reads those same files once per process.
+    """
+    dest = _paper_dir(paper_directory)
+    key = str(dest)
+    cached = _PAPER_CACHE.get(key)
+    if cached is not None:
+        return cached
+    phrases = pd.read_parquet(dest / "phrases.parquet")
+    codebook = pd.read_parquet(dest / "codebook.parquet").iloc[0]
+    lenses = yaml.safe_load((dest / "lenses.yml").read_text(encoding="utf-8"))
+    if isinstance(lenses, list):
+        lenses = lenses[0] if lenses else {}
+    tables = {
+        "embeddings": phrases["embedding"].tolist(),
+        "kinds": [str(v) for v in phrases["kind"].tolist()],
+        "cluster_ids": as_int_list(codebook["cluster_ids"]),
+        "codebook_kinds": [str(v) for v in as_plain_list(codebook["kinds"])],
+        "concern_centroids": codebook["concern_centroids"],
+        "benefit_centroids": codebook["benefit_centroids"],
+        "concern_soft_weights": lenses.get("concern_soft_weights"),
+        "benefit_soft_weights": lenses.get("benefit_soft_weights"),
+    }
+    _PAPER_CACHE[key] = tables
+    return tables
+
+
+def _or_loaded(value: Any, loaded: Any) -> Any:
+    if value is None:
+        return loaded
+    if isinstance(value, (list, tuple, np.ndarray)) and len(value) == 0:
+        return loaded
+    return value
 
 
 def l2(x: np.ndarray) -> np.ndarray:
@@ -65,13 +111,18 @@ def rebuild_raw_centroids(
     n_clusters: int,
 ) -> np.ndarray:
     """Member means of snapshotted paper phrases, k-means' own centres."""
-    embs = as_plain_list(embeddings)
-    kind_list = [str(v) for v in as_plain_list(kinds)]
-    ids = as_int_list(unwrap_singleton_column(cluster_ids) or cluster_ids)
-    key = (kind, len(embs), int(n_clusters), ids[0] if ids else -1, ids[-1] if ids else -1)
+    ids_src = unwrap_singleton_column(cluster_ids) or cluster_ids
+    n_emb = 0 if embeddings is None else len(embeddings)
+    n_ids = 0 if ids_src is None else len(ids_src)
+    first_id = int(ids_src[0]) if n_ids else -1
+    last_id = int(ids_src[n_ids - 1]) if n_ids else -1
+    key = (kind, int(n_emb), int(n_clusters), first_id, last_id)
     cached = _RAW_CACHE.get(key)
     if cached is not None:
         return cached
+    embs = as_plain_list(embeddings)
+    kind_list = [str(v) for v in as_plain_list(kinds)]
+    ids = as_int_list(ids_src)
     n = min(len(embs), len(kind_list), len(ids))
     if n == 0:
         return np.zeros((0, 0), dtype=float)
@@ -153,6 +204,7 @@ def assert_paper_snapshot(
             "paper_embeddings": "sequence",
             "paper_kinds": "sequence",
             "paper_cluster_ids": "sequence",
+            "paper_directory": "str",
         },
         outputs={
             "cluster_id": "int",
@@ -162,7 +214,7 @@ def assert_paper_snapshot(
             "lens_id": "int",
             "place_rule_used": "str",
         },
-        effect="pure",
+        effect="read-io",
         arg_modes=("args", "row_args"),
     ),
     note="Assign one phrase with k-means' own rule on rebuilt paper member means.",
@@ -178,7 +230,16 @@ def place_interview_phrase(
     paper_embeddings: Sequence[Any] = (),
     paper_kinds: Sequence[Any] = (),
     paper_cluster_ids: Sequence[Any] = (),
+    paper_directory: str = "_data/paper",
 ) -> Dict[str, Any]:
+    tables = load_paper_place_tables(paper_directory)
+    concern_centroids = _or_loaded(concern_centroids, tables["concern_centroids"])
+    benefit_centroids = _or_loaded(benefit_centroids, tables["benefit_centroids"])
+    concern_soft_weights = _or_loaded(concern_soft_weights, tables["concern_soft_weights"])
+    benefit_soft_weights = _or_loaded(benefit_soft_weights, tables["benefit_soft_weights"])
+    paper_embeddings = _or_loaded(paper_embeddings, tables["embeddings"])
+    paper_kinds = _or_loaded(paper_kinds, tables["kinds"])
+    paper_cluster_ids = _or_loaded(paper_cluster_ids, tables["cluster_ids"])
     kind_name = clean_str(kind, "concern")
     centroids = _centroids_for_kind(kind_name, concern_centroids, benefit_centroids)
     rule = clean_str(place_rule, "kmeans")
@@ -252,6 +313,7 @@ def place_back_arrays(
             "concern_centroids": "any",
             "benefit_centroids": "any",
             "far_quantile": "float",
+            "paper_directory": "str",
         },
         outputs={
             "place_back_n": "int",
@@ -259,7 +321,7 @@ def place_back_arrays(
             "place_back_ok": "bool",
             "far_threshold": "float",
         },
-        effect="pure",
+        effect="read-io",
         arg_modes=("args", "row_args", "column_args"),
     ),
     note="Assess readout: report phrases should recover their stored cluster ids.",
@@ -272,7 +334,15 @@ def place_back_report_phrases(
     concern_centroids: Any = None,
     benefit_centroids: Any = None,
     far_quantile: float = 0.05,
+    paper_directory: str = "_data/paper",
 ) -> Dict[str, Any]:
+    tables = load_paper_place_tables(paper_directory)
+    paper_embeddings = _or_loaded(paper_embeddings, tables["embeddings"])
+    paper_kinds = _or_loaded(paper_kinds, tables["kinds"])
+    paper_cluster_ids = _or_loaded(paper_cluster_ids, tables["cluster_ids"])
+    paper_codebook_kinds = _or_loaded(paper_codebook_kinds, tables["codebook_kinds"])
+    concern_centroids = _or_loaded(concern_centroids, tables["concern_centroids"])
+    benefit_centroids = _or_loaded(benefit_centroids, tables["benefit_centroids"])
     embeddings = as_plain_list(paper_embeddings)
     kinds = as_plain_list(paper_kinds)
     stored_ids = as_plain_list(unwrap_singleton_column(paper_cluster_ids) or paper_cluster_ids)
