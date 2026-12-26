@@ -26,6 +26,8 @@ inherit:
   along: input
   ignore:
     - viewer
+    - cache
+    - compute
     - filters
     - sort
     - display

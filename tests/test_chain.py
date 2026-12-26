@@ -199,3 +199,45 @@ def test_assign_one_picks_nearest_centroid():
     assert best == pytest.approx(1.0)
     assert similarity == pytest.approx(1.0)
     assert second < best
+
+
+def _stage(name):
+    return yaml.safe_load((ROOT / name).read_text(encoding="utf-8").split("\n---\n")[0])
+
+
+def _review_entry(name, field):
+    return next(e for e in _stage(name)["review"] if e.get("field") == field)
+
+
+def test_snapshot_flagged_missing_only_when_copies_are_absent(tmp_path, monkeypatch):
+    from _compute.access import PAPER_COPIES, paper_snapshot_missing
+
+    monkeypatch.setattr("_compute.access.STUDY_ROOT", tmp_path)
+    dest = tmp_path / "_data" / "paper"
+    dest.mkdir(parents=True)
+    hashes = {name: "recorded" for _, name in PAPER_COPIES}
+    hashes.update({"shared_structure.yml": "recorded", "study_emd.py": "recorded"})
+    assert paper_snapshot_missing("_data/paper", hashes) is True
+    for _, name in PAPER_COPIES:
+        (dest / name).write_text("changed", encoding="utf-8")
+    assert paper_snapshot_missing("_data/paper", hashes) is True
+    (dest / "shared_structure.yml").write_text("changed", encoding="utf-8")
+    assert paper_snapshot_missing("_data/paper", hashes) is False
+
+
+def test_snapshot_button_reruns_when_flagged():
+    assert _review_entry("00_themes.md", "_snapshot")["args"]["refresh_if"] == "refresh_snapshot"
+
+
+def test_snapshot_hashes_checked_once_per_run():
+    args = _review_entry("03_place.md", "_assert_snapshot")["args"]
+    assert args["grain"] == "corpus"
+    assert args["skip_filled"] is False
+
+
+def test_validation_dropdown_values_are_scored():
+    options = _review_entry("08_validate.md", "link_is_real")["args"]["options"]
+    assert options == ["", "yes", "no", "unclear"]
+    scored = score_linked_validation(["yes", "yes", "no"])
+    assert scored["true_links"] == 2
+    assert scored["precision"] == pytest.approx(2 / 3)

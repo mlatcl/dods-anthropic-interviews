@@ -8,6 +8,7 @@ permalink: /00_themes/
 # Stores
 # ------
 #   inherit       00_fetch.md along output
+#   cache         _data/00_themes/_snapshot_cache.yml  (refresh flag)
 #   output        _data/corpus/paper_snapshot.yml  (select corpus)
 #
 # Copies selected dods-pub-dialogue stores into _data/paper/ and records
@@ -34,6 +35,17 @@ inherit:
 
 display:
   layout: side_by_side
+
+# paper_snapshot.yml is committed but the copies it describes are not, so a
+# fresh clone looks filled. This flag reruns the snapshot when copies are absent.
+cache:
+  type: yaml
+  filename: _snapshot_cache.yml
+  directory: _data/00_themes
+  index: Name
+  strict_columns: false
+  columns:
+    - refresh_snapshot
 
 output:
   type: yaml
@@ -69,6 +81,14 @@ viewer:
 
       Switching paper run is a new snapshot, then a rerun from `03_place`.
 
+compute:
+  - function: paper_snapshot_missing
+    field: refresh_snapshot
+    refresh: true
+    row_args:
+      paper_directory: paper_directory
+      paper_hashes: paper_hashes
+
 execute:
   - _snapshot
 
@@ -78,6 +98,7 @@ review:
     args:
       grain: corpus
       description: Snapshot paper stores
+      refresh_if: refresh_snapshot
       target: snapshot_ok
       compute:
         function: snapshot_paper_stores
@@ -99,6 +120,11 @@ review:
           paper_index: paper_index
           primary_k: primary_k
           n_paper_reports: n_paper_reports
+
+  - type: Checkbox
+    field: refresh_snapshot
+    args:
+      description: Refresh snapshot
 
   - type: SaveButton
 

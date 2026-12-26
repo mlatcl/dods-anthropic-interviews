@@ -226,6 +226,34 @@ def snapshot_paper_stores(
     return payload
 
 
+@candidate(
+    "paper_snapshot_missing",
+    Spec(
+        inputs={
+            "paper_directory": "str",
+            "paper_hashes": "any",
+        },
+        outputs="bool",
+        effect="read-io",
+        arg_modes=("args", "row_args"),
+    ),
+    note="Flag a recorded snapshot whose copied files are not on disk.",
+)
+def paper_snapshot_missing(
+    paper_directory: str = "_data/paper",
+    paper_hashes: Any = None,
+) -> bool:
+    """True when any required or recorded paper copy is absent.
+
+    Changed files are not flagged: ``assert_paper_snapshot`` reports those.
+    """
+    dest = STUDY_ROOT / clean_str(paper_directory, "_data/paper")
+    names = {name for _, name in PAPER_COPIES}
+    if isinstance(paper_hashes, dict):
+        names |= {str(name) for name in paper_hashes if name != "study_emd.py"}
+    return any(not (dest / name).is_file() for name in names)
+
+
 def _question_text(turn_text: str, section_index: int) -> str:
     sentences = _SENTENCE_END.split(turn_text.strip())
     pat = _PATTERNS[section_index]
