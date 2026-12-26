@@ -84,8 +84,9 @@ review:
       description: Link is real
       options:
         - ""
-        - yes
-        - no
+        # Quoted: bare yes/no load as YAML booleans, which the scorer cannot read.
+        - "yes"
+        - "no"
         - unclear
 
   - type: Textarea

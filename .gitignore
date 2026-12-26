@@ -103,6 +103,7 @@ _data/corpus/*
 !_data/corpus/interview_distance.yml
 
 # Per-stage caches
+**/_snapshot_cache.yml
 **/_chunk_cache.yml.gz
 **/_extract_cache.yml.gz
 **/_extract_cache.parquet

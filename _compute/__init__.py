@@ -6,6 +6,7 @@ the development profile with ``--candidate-path _compute``.
 
 from _compute.access import (
     coverage_from_chunks,
+    paper_snapshot_missing,
     record_interview_source,
     segment_interview_source,
     snapshot_paper_stores,
@@ -20,6 +21,7 @@ from _compute.quotes import pick_interview_quotes
 __all__ = [
     "record_interview_source",
     "snapshot_paper_stores",
+    "paper_snapshot_missing",
     "segment_interview_source",
     "coverage_from_chunks",
     "llm_extract_interview",

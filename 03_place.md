@@ -103,6 +103,10 @@ review:
   - type: PopulateButton
     field: _assert_snapshot
     args:
+      # One check per run: hashing the paper stores for every phrase takes hours.
+      # skip_filled is off so a later run cannot reuse an earlier pass.
+      grain: corpus
+      skip_filled: false
       description: Check snapshot hashes
       target: place_snapshot_ok
       compute:
