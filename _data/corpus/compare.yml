@@ -1,0 +1,1017 @@
+- Name: corpus
+  concern_cluster_table:
+  - cluster_id: 0
+    label: Legal and Privacy Concerns
+    interviews: 0.02502173283106346
+    ai_reports: 0.023430250541292916
+    nonai_pooled: 0.014797815937326897
+    nonai_tech_weighted: 0.020521074612283058
+  - cluster_id: 1
+    label: Public Engagement and Participation Issues
+    interviews: 0.03597507968704723
+    ai_reports: 0.024822146613052893
+    nonai_pooled: 0.017488327925931788
+    nonai_tech_weighted: 0.017431867325514175
+  - cluster_id: 2
+    label: Concerns Over Implementation and Resources
+    interviews: 0.0658504781222834
+    ai_reports: 0.027760593875657283
+    nonai_pooled: 0.029199968346917782
+    nonai_tech_weighted: 0.03470387135848634
+  - cluster_id: 3
+    label: Food Safety Concerns
+    interviews: 0.0005650536076499565
+    ai_reports: 0.001005258274048871
+    nonai_pooled: 0.016855266281554166
+    nonai_tech_weighted: 0.013132161033133952
+  - cluster_id: 4
+    label: Impact on Personal and Societal Well-being
+    interviews: 0.03103448275862069
+    ai_reports: 0.01724404577791525
+    nonai_pooled: 0.021207565086650313
+    nonai_tech_weighted: 0.02095344091934901
+  - cluster_id: 5
+    label: Accessibility and Information Access
+    interviews: 0.011040278180237612
+    ai_reports: 0.014460253634395298
+    nonai_pooled: 0.009021128432381103
+    nonai_tech_weighted: 0.011433680105035907
+  - cluster_id: 6
+    label: Public Understanding Deficit
+    interviews: 0.01396696609678354
+    ai_reports: 0.012217754407670894
+    nonai_pooled: 0.0148769486428741
+    nonai_tech_weighted: 0.01756309885125999
+  - cluster_id: 7
+    label: Ethical Concerns in Technology
+    interviews: 0.012474645030425963
+    ai_reports: 0.010825858335910918
+    nonai_pooled: 0.025401598480652054
+    nonai_tech_weighted: 0.016481835234337428
+  - cluster_id: 8
+    label: Concerns About Profit Motives
+    interviews: 0.006795131845841785
+    ai_reports: 0.006340859882462109
+    nonai_pooled: 0.009970720898947535
+    nonai_tech_weighted: 0.010089878805648583
+  - cluster_id: 9
+    label: Concerns about Emerging Technology Risks
+    interviews: 0.039973920602723846
+    ai_reports: 0.02729662851840396
+    nonai_pooled: 0.032602674685447496
+    nonai_tech_weighted: 0.03066697723735714
+  - cluster_id: 10
+    label: Environmental Impact Awareness
+    interviews: 0.0068241089539263985
+    ai_reports: 0.005412929167955459
+    nonai_pooled: 0.02619292553612408
+    nonai_tech_weighted: 0.02593845174753226
+  - cluster_id: 11
+    label: Concerns About Emerging Technology Risks
+    interviews: 0.019313242538394667
+    ai_reports: 0.013841633158057531
+    nonai_pooled: 0.026351190947218484
+    nonai_tech_weighted: 0.02692695576396929
+  - cluster_id: 12
+    label: Demand for Informed Engagement
+    interviews: 0.025427412344248043
+    ai_reports: 0.016857407980204145
+    nonai_pooled: 0.019466645564611855
+    nonai_tech_weighted: 0.020078679302220417
+  - cluster_id: 13
+    label: Trust in Decision-Making Authorities
+    interviews: 0.0066067806432918
+    ai_reports: 0.022115682029075164
+    nonai_pooled: 0.013610825354118858
+    nonai_tech_weighted: 0.013063025091224933
+  - cluster_id: 14
+    label: Transparency in Emerging Technologies
+    interviews: 0.00596928426543031
+    ai_reports: 0.012217754407670894
+    nonai_pooled: 0.008546332199097888
+    nonai_tech_weighted: 0.007123123035602681
+  - cluster_id: 15
+    label: Job Displacement Concerns
+    interviews: 0.015488264271225731
+    ai_reports: 0.006959480358799877
+    nonai_pooled: 0.00237398116641608
+    nonai_tech_weighted: 0.0049254640125300465
+  - cluster_id: 16
+    label: Job Security Concerns
+    interviews: 0.02790495508548247
+    ai_reports: 0.019641200123724094
+    nonai_pooled: 0.008704597610192292
+    nonai_tech_weighted: 0.016385515699832914
+  - cluster_id: 17
+    label: Health Risks from Exposure
+    interviews: 0.0006230078238191829
+    ai_reports: 0.0009279307145066501
+    nonai_pooled: 0.030386958930125822
+    nonai_tech_weighted: 0.020873388482970157
+  - cluster_id: 18
+    label: Safety Concerns in Emerging Technologies
+    interviews: 0.010040567951318458
+    ai_reports: 0.009588617383235385
+    nonai_pooled: 0.026905119886048903
+    nonai_tech_weighted: 0.030970983002254517
+  - cluster_id: 19
+    label: Data Usage Transparency Concerns
+    interviews: 0.001955954795711388
+    ai_reports: 0.012913702443550881
+    nonai_pooled: 0.0016617868164912558
+    nonai_tech_weighted: 0.001713645021644687
+  - cluster_id: 20
+    label: Accountability in Emerging Technologies
+    interviews: 0.009127789046653144
+    ai_reports: 0.016857407980204145
+    nonai_pooled: 0.0075176070269842524
+    nonai_tech_weighted: 0.010295085454212044
+  - cluster_id: 21
+    label: Health Impact Concerns
+    interviews: 0.0021153288901767605
+    ai_reports: 0.0021651716671821837
+    nonai_pooled: 0.02144496320329192
+    nonai_tech_weighted: 0.01881055434858013
+  - cluster_id: 22
+    label: Data Security Concerns
+    interviews: 0.006809620399884092
+    ai_reports: 0.014382926074853078
+    nonai_pooled: 0.0036401044551713224
+    nonai_tech_weighted: 0.004651765136581339
+  - cluster_id: 23
+    label: Funding Influences on Research
+    interviews: 0.0010576644450883803
+    ai_reports: 0.00363439529848438
+    nonai_pooled: 0.012819498298646832
+    nonai_tech_weighted: 0.009807933728640748
+  - cluster_id: 24
+    label: Data Use and Sharing Concerns
+    interviews: 0.004940596928426543
+    ai_reports: 0.03866377977111042
+    nonai_pooled: 0.0053810239772097805
+    nonai_tech_weighted: 0.0025798781836098763
+  - cluster_id: 25
+    label: Health Impact Concerns
+    interviews: 0.004476963199072733
+    ai_reports: 0.006727497680173214
+    nonai_pooled: 0.020020574503442273
+    nonai_tech_weighted: 0.012702693401088727
+  - cluster_id: 26
+    label: Equity in Technological Benefits
+    interviews: 0.004969574036511156
+    ai_reports: 0.011444478812248686
+    nonai_pooled: 0.007359341615889847
+    nonai_tech_weighted: 0.008409404068251273
+  - cluster_id: 27
+    label: Concerns About Data Misuse
+    interviews: 0.012634019124891337
+    ai_reports: 0.012991030003093103
+    nonai_pooled: 0.00799240326026747
+    nonai_tech_weighted: 0.010985224529291574
+  - cluster_id: 28
+    label: Public Concerns on Technology
+    interviews: 0.043567082005215876
+    ai_reports: 0.027760593875657283
+    nonai_pooled: 0.017804858748120597
+    nonai_tech_weighted: 0.026823017515278696
+  - cluster_id: 29
+    label: Diminished Social Connections
+    interviews: 0.032917994784120545
+    ai_reports: 0.011135168574079802
+    nonai_pooled: 0.00237398116641608
+    nonai_tech_weighted: 0.004470050120851466
+  - cluster_id: 30
+    label: Societal Impact Concerns
+    interviews: 0.011750217328310634
+    ai_reports: 0.010439220538199814
+    nonai_pooled: 0.009100261137928306
+    nonai_tech_weighted: 0.00794679243951504
+  - cluster_id: 31
+    label: Safety Concerns in Emerging Technologies
+    interviews: 0.003535207186322805
+    ai_reports: 0.005567584287039901
+    nonai_pooled: 0.016538735459365357
+    nonai_tech_weighted: 0.02157958622648313
+  - cluster_id: 32
+    label: Risk-Benefit Evaluation
+    interviews: 0.0011445957693422197
+    ai_reports: 0.004484998453448809
+    nonai_pooled: 0.0059349529160402
+    nonai_tech_weighted: 0.0047208197927804995
+  - cluster_id: 33
+    label: Concerns About Data Privacy
+    interviews: 0.008533758330918574
+    ai_reports: 0.02466749149396845
+    nonai_pooled: 0.0035609717496241197
+    nonai_tech_weighted: 0.0028934126851641808
+  - cluster_id: 34
+    label: Data Accuracy Concerns
+    interviews: 0.022631121414082876
+    ai_reports: 0.017012063099288585
+    nonai_pooled: 0.004827095038379362
+    nonai_tech_weighted: 0.003081386038340169
+  - cluster_id: 35
+    label: Healthcare System Strain
+    interviews: 0.008446827006664735
+    ai_reports: 0.014228270955768636
+    nonai_pooled: 0.010762047954419561
+    nonai_tech_weighted: 0.006626081159682806
+  - cluster_id: 36
+    label: Ethical Concerns in Research
+    interviews: 0.0017965807012460156
+    ai_reports: 0.006882152799257656
+    nonai_pooled: 0.023423280841971986
+    nonai_tech_weighted: 0.01070736154076102
+  - cluster_id: 37
+    label: Privacy Invasion Concerns
+    interviews: 0.006317009562445668
+    ai_reports: 0.017708011135168573
+    nonai_pooled: 0.007359341615889847
+    nonai_tech_weighted: 0.015408888483707592
+  - cluster_id: 38
+    label: Concerns Over Uncertainty and Risks
+    interviews: 0.006534337873080266
+    ai_reports: 0.008969996906897619
+    nonai_pooled: 0.025480731186199257
+    nonai_tech_weighted: 0.01772149849319978
+  - cluster_id: 39
+    label: Decision-Making Trust and Quality
+    interviews: 0.019530570849029268
+    ai_reports: 0.024899474172595113
+    nonai_pooled: 0.011553375009891589
+    nonai_tech_weighted: 0.010177120819492335
+  - cluster_id: 40
+    label: Discrimination and Inequality Concerns
+    interviews: 0.010605621558968416
+    ai_reports: 0.03108567893597278
+    nonai_pooled: 0.012819498298646832
+    nonai_tech_weighted: 0.011332964144722653
+  - cluster_id: 41
+    label: Risks of Unintended Consequences
+    interviews: 0.020052158794552303
+    ai_reports: 0.006882152799257656
+    nonai_pooled: 0.02255282108095276
+    nonai_tech_weighted: 0.022665412627100014
+  - cluster_id: 42
+    label: Equity in Technology Access
+    interviews: 0.005940307157345697
+    ai_reports: 0.013764305598515311
+    nonai_pooled: 0.006963678088153834
+    nonai_tech_weighted: 0.006945177691621939
+  - cluster_id: 43
+    label: Public Engagement in Technology Development
+    interviews: 0.0023906114169805854
+    ai_reports: 0.015156201670275286
+    nonai_pooled: 0.01598480652053494
+    nonai_tech_weighted: 0.015588267033220433
+  - cluster_id: 44
+    label: Concerns About Treatment Accessibility
+    interviews: 0.0036221385105766443
+    ai_reports: 0.0038663779771110425
+    nonai_pooled: 0.02856690670254016
+    nonai_tech_weighted: 0.016630818874409658
+  - cluster_id: 45
+    label: Concerns About Data Privacy
+    interviews: 0.0032454361054766734
+    ai_reports: 0.023507578100835137
+    nonai_pooled: 0.0017409195220384585
+    nonai_tech_weighted: 0.0006336089527851378
+  - cluster_id: 46
+    label: Bias in Decision-Making Concerns
+    interviews: 0.006186612576064909
+    ai_reports: 0.011135168574079802
+    nonai_pooled: 0.0020574503442272692
+    nonai_tech_weighted: 0.0016742217738124339
+  - cluster_id: 47
+    label: Concerns Over Technology Effectiveness
+    interviews: 0.0020718632280498405
+    ai_reports: 0.005567584287039901
+    nonai_pooled: 0.006726279971512226
+    nonai_tech_weighted: 0.00783359795151267
+  - cluster_id: 48
+    label: Importance of Effective Communication
+    interviews: 0.004853665604172703
+    ai_reports: 0.006263532322919888
+    nonai_pooled: 0.009416791960117117
+    nonai_tech_weighted: 0.008530694579032981
+  - cluster_id: 49
+    label: Human-Centric Values in Technology
+    interviews: 0.06693711967545639
+    ai_reports: 0.03209093721002165
+    nonai_pooled: 0.030545224341220225
+    nonai_tech_weighted: 0.030320960515925494
+  - cluster_id: 50
+    label: Concerns About Dependence on Technology
+    interviews: 0.05046363372935381
+    ai_reports: 0.018171976492421898
+    nonai_pooled: 0.0019783176386800666
+    nonai_tech_weighted: 0.0031701128322528744
+  - cluster_id: 51
+    label: Concerns about Automated Decision-Making
+    interviews: 0.0073601854534917415
+    ai_reports: 0.009665944942777605
+    nonai_pooled: 0.0003165308221888106
+    nonai_tech_weighted: 0.0003173750506374255
+  - cluster_id: 52
+    label: Demand for Openness in Technology
+    interviews: 0.004158215010141988
+    ai_reports: 0.014460253634395298
+    nonai_pooled: 0.01218643665426921
+    nonai_tech_weighted: 0.011426793876936552
+  - cluster_id: 53
+    label: Climate Change Concerns
+    interviews: 0.0019849319037960013
+    ai_reports: 0.0007732755954222085
+    nonai_pooled: 0.017963124159215003
+    nonai_tech_weighted: 0.022715399752667873
+  - cluster_id: 54
+    label: Concerns Over Corporate Influence
+    interviews: 0.014430599826137352
+    ai_reports: 0.009820600061862047
+    nonai_pooled: 0.01099944607106117
+    nonai_tech_weighted: 0.015568235137642212
+  - cluster_id: 55
+    label: Traffic Congestion Concerns
+    interviews: 0.0003911909591422776
+    ai_reports: 0.018713269409217446
+    nonai_pooled: 0.0007913270554720266
+    nonai_tech_weighted: 0.0009170839892489229
+  - cluster_id: 56
+    label: Misinformation Concerns
+    interviews: 0.03871341640104318
+    ai_reports: 0.012527064645839777
+    nonai_pooled: 0.00949592466566432
+    nonai_tech_weighted: 0.010864622567649461
+  - cluster_id: 57
+    label: Access Inequality Concerns
+    interviews: 0.008895972181976238
+    ai_reports: 0.012295081967213115
+    nonai_pooled: 0.015193479465062911
+    nonai_tech_weighted: 0.01304009234698017
+  - cluster_id: 58
+    label: Concerns Over Personal Control
+    interviews: 0.06251811069255288
+    ai_reports: 0.016934735539746365
+    nonai_pooled: 0.005855820210492997
+    nonai_tech_weighted: 0.008075252586451625
+  - cluster_id: 59
+    label: Data Privacy Concerns
+    interviews: 0.011634308895972181
+    ai_reports: 0.0330188679245283
+    nonai_pooled: 0.0045105642161905515
+    nonai_tech_weighted: 0.003481831226535185
+  - cluster_id: 60
+    label: Regulatory Oversight Concerns
+    interviews: 0.00592581860330339
+    ai_reports: 0.007964738632848748
+    nonai_pooled: 0.009891588193400332
+    nonai_tech_weighted: 0.010166961637336807
+  - cluster_id: 61
+    label: Energy Sustainability Concerns
+    interviews: 0.002839756592292089
+    ai_reports: 0.0017012063099288586
+    nonai_pooled: 0.018912716625781437
+    nonai_tech_weighted: 0.028674683000595065
+  - cluster_id: 62
+    label: Global Cooperation for Emerging Technologies
+    interviews: 0.010127499275572297
+    ai_reports: 0.0028611197030621715
+    nonai_pooled: 0.014323019704043682
+    nonai_tech_weighted: 0.01696170724883999
+  - cluster_id: 63
+    label: Cost and Affordability Concerns
+    interviews: 0.01083743842364532
+    ai_reports: 0.011367151252706464
+    nonai_pooled: 0.01638047004827095
+    nonai_tech_weighted: 0.02003090261833842
+  - cluster_id: 64
+    label: Public Trust and Engagement in Science
+    interviews: 0.0005070993914807302
+    ai_reports: 0.010748530776368698
+    nonai_pooled: 0.015193479465062911
+    nonai_tech_weighted: 0.011622379607989236
+  - cluster_id: 65
+    label: Oversight and Governance Concerns
+    interviews: 0.00821501014198783
+    ai_reports: 0.013068357562635323
+    nonai_pooled: 0.00799240326026747
+    nonai_tech_weighted: 0.008160090598592403
+  - cluster_id: 66
+    label: Distrust in Government and Institutions
+    interviews: 0.01083743842364532
+    ai_reports: 0.02636869780389731
+    nonai_pooled: 0.019624910975706258
+    nonai_tech_weighted: 0.022202115530290483
+  - cluster_id: 67
+    label: Ecosystem Impact Concerns
+    interviews: 0.0033613445378151263
+    ai_reports: 0.001005258274048871
+    nonai_pooled: 0.015430877581704519
+    nonai_tech_weighted: 0.017528110098858553
+  - cluster_id: 68
+    label: Consent Concerns in Technology
+    interviews: 0.0010141987829614604
+    ai_reports: 0.011135168574079802
+    nonai_pooled: 0.007675872438078658
+    nonai_tech_weighted: 0.003491369652909798
+  - cluster_id: 69
+    label: Ethical Concerns in Research Practices
+    interviews: 0.00020283975659229209
+    ai_reports: 0.0037117228580266005
+    nonai_pooled: 0.01218643665426921
+    nonai_tech_weighted: 0.005377453435847822
+  - cluster_id: 70
+    label: Call for Effective Regulation
+    interviews: 0.005056505360764995
+    ai_reports: 0.012140426848128672
+    nonai_pooled: 0.025243333069557648
+    nonai_tech_weighted: 0.02110235475779543
+  - cluster_id: 71
+    label: Community Impact Concerns
+    interviews: 0.002405099971022892
+    ai_reports: 0.007036807918342097
+    nonai_pooled: 0.008388066788003481
+    nonai_tech_weighted: 0.011436328128924478
+  - cluster_id: 72
+    label: Waste Management Concerns
+    interviews: 0.006360475224572588
+    ai_reports: 0.002629137024435509
+    nonai_pooled: 0.013769090765213262
+    nonai_tech_weighted: 0.01604533088143919
+  - cluster_id: 73
+    label: Concerns Over Data Security
+    interviews: 0.009547957113880035
+    ai_reports: 0.016161459944324157
+    nonai_pooled: 0.005618422093851389
+    nonai_tech_weighted: 0.011092522442388526
+  - cluster_id: 74
+    label: Concerns About Unintended Outcomes
+    interviews: 0.02061721240220226
+    ai_reports: 0.009897927621404269
+    nonai_pooled: 0.01218643665426921
+    nonai_tech_weighted: 0.012999496041008213
+  benefit_cluster_table:
+  - cluster_id: 0
+    label: Equity and Fairness in Society
+    interviews: 0.010312411361886624
+    ai_reports: 0.01412082514734774
+    nonai_pooled: 0.010789401802786125
+    nonai_tech_weighted: 0.011774887610494902
+  - cluster_id: 1
+    label: Improved Human Engagement and Experience
+    interviews: 0.07704931318124722
+    ai_reports: 0.028855599214145385
+    nonai_pooled: 0.020486205954657197
+    nonai_tech_weighted: 0.024615872066284676
+  - cluster_id: 2
+    label: Enhanced Health Awareness
+    interviews: 0.0032416224320272295
+    ai_reports: 0.005034381139489195
+    nonai_pooled: 0.01953018301010653
+    nonai_tech_weighted: 0.007369372804331959
+  - cluster_id: 3
+    label: Improved Ethical Standards in Research
+    interviews: 0.00431540986263625
+    ai_reports: 0.01006876227897839
+    nonai_pooled: 0.014340344168260038
+    nonai_tech_weighted: 0.00918432467101328
+  - cluster_id: 4
+    label: Enhanced Public Understanding
+    interviews: 0.004740872806839823
+    ai_reports: 0.011051080550098232
+    nonai_pooled: 0.01775471182736957
+    nonai_tech_weighted: 0.022781479285926654
+  - cluster_id: 5
+    label: Opportunities for Engagement and Growth
+    interviews: 0.019287653470562015
+    ai_reports: 0.011419449901768172
+    nonai_pooled: 0.01775471182736957
+    nonai_tech_weighted: 0.019394447225239038
+  - cluster_id: 6
+    label: Enhanced Service Efficiency
+    interviews: 0.005834920377649013
+    ai_reports: 0.02455795677799607
+    nonai_pooled: 0.0017754711827369571
+    nonai_tech_weighted: 0.00174545478493674
+  - cluster_id: 7
+    label: Enhanced Research Funding and Support
+    interviews: 0.0019854937396166783
+    ai_reports: 0.004297642436149313
+    nonai_pooled: 0.011745424747336794
+    nonai_tech_weighted: 0.008828258013324923
+  - cluster_id: 8
+    label: Environmental Sustainability Benefits
+    interviews: 0.0017221119170144658
+    ai_reports: 0.0025785854616895876
+    nonai_pooled: 0.01761813712100519
+    nonai_tech_weighted: 0.027068920540348658
+  - cluster_id: 9
+    label: Improved Governance and Oversight
+    interviews: 0.003505004254629442
+    ai_reports: 0.01031434184675835
+    nonai_pooled: 0.00723845943731221
+    nonai_tech_weighted: 0.007586778431908364
+  - cluster_id: 10
+    label: Enhanced Decision-Making Efficiency
+    interviews: 0.02204303253778516
+    ai_reports: 0.015594302554027505
+    nonai_pooled: 0.004916689429117728
+    nonai_tech_weighted: 0.004413944301224026
+  - cluster_id: 11
+    label: Enhanced Inclusivity in Decision-Making
+    interviews: 0.0012763888326107217
+    ai_reports: 0.01043713163064833
+    nonai_pooled: 0.007511608850040972
+    nonai_tech_weighted: 0.0071974062337439425
+  - cluster_id: 12
+    label: Enhanced Healthcare Quality
+    interviews: 0.014789902346124236
+    ai_reports: 0.02382121807465619
+    nonai_pooled: 0.012974597104616225
+    nonai_tech_weighted: 0.006982214929105774
+  - cluster_id: 13
+    label: Enhanced Travel Efficiency and Experience
+    interviews: 0.004983994489241865
+    ai_reports: 0.01829567779960707
+    nonai_pooled: 0.0
+    nonai_tech_weighted: 0.0
+  - cluster_id: 14
+    label: Enhanced Employment Opportunities
+    interviews: 0.017909963936950445
+    ai_reports: 0.016822200392927308
+    nonai_pooled: 0.011199125921879268
+    nonai_tech_weighted: 0.023008436109138178
+  - cluster_id: 15
+    label: Enhanced Well-Being
+    interviews: 0.012642327484906195
+    ai_reports: 0.01019155206286837
+    nonai_pooled: 0.01352089593007375
+    nonai_tech_weighted: 0.013077808393253615
+  - cluster_id: 16
+    label: Enhanced Engagement and Inclusion
+    interviews: 0.07097127112119615
+    ai_reports: 0.030329076620825148
+    nonai_pooled: 0.03332422835290904
+    nonai_tech_weighted: 0.0424656078298569
+  - cluster_id: 17
+    label: Enhanced Support for Vulnerable Groups
+    interviews: 0.03253778516147332
+    ai_reports: 0.02075147347740668
+    nonai_pooled: 0.012291723572794318
+    nonai_tech_weighted: 0.010113590812527566
+  - cluster_id: 18
+    label: Enhanced Personalization in Services
+    interviews: 0.01839620730175453
+    ai_reports: 0.014489194499017682
+    nonai_pooled: 0.004370390603660202
+    nonai_tech_weighted: 0.0028334546761923257
+  - cluster_id: 19
+    label: Enhanced Disease Prevention and Health Outcomes
+    interviews: 0.006949228088658373
+    ai_reports: 0.011296660117878193
+    nonai_pooled: 0.03209505599562961
+    nonai_tech_weighted: 0.01782011298664072
+  - cluster_id: 20
+    label: Healthcare Innovation
+    interviews: 0.008428218323270797
+    ai_reports: 0.004788801571709233
+    nonai_pooled: 0.02936356186834198
+    nonai_tech_weighted: 0.015276673617178212
+  - cluster_id: 21
+    label: Advancements in Food Systems
+    interviews: 0.004052028040034037
+    ai_reports: 0.0029469548133595285
+    nonai_pooled: 0.029500136574706366
+    nonai_tech_weighted: 0.020676203133373754
+  - cluster_id: 22
+    label: Improved Safety and Security
+    interviews: 0.004254629442035739
+    ai_reports: 0.012156188605108056
+    nonai_pooled: 0.011335700628243649
+    nonai_tech_weighted: 0.020800415446852603
+  - cluster_id: 23
+    label: Enhanced Accessibility for Everyone
+    interviews: 0.021070545808176994
+    ai_reports: 0.012647347740667976
+    nonai_pooled: 0.004916689429117728
+    nonai_tech_weighted: 0.006770619405873021
+  - cluster_id: 24
+    label: Improved Educational Outcomes
+    interviews: 0.06189472831151992
+    ai_reports: 0.02382121807465619
+    nonai_pooled: 0.011062551215514886
+    nonai_tech_weighted: 0.014310513495347756
+  - cluster_id: 25
+    label: Cost Savings Potential
+    interviews: 0.010109809959884922
+    ai_reports: 0.009332023575638507
+    nonai_pooled: 0.010106528270964218
+    nonai_tech_weighted: 0.012844099550327056
+  - cluster_id: 26
+    label: Enhanced Data Awareness
+    interviews: 0.00662506584545565
+    ai_reports: 0.030697445972495088
+    nonai_pooled: 0.0017754711827369571
+    nonai_tech_weighted: 0.0006467132761797103
+  - cluster_id: 27
+    label: Trust in Scientific Research
+    interviews: 0.0002836419628023826
+    ai_reports: 0.008349705304518664
+    nonai_pooled: 0.007511608850040972
+    nonai_tech_weighted: 0.006627488184632098
+  - cluster_id: 28
+    label: Enhanced Transparency in Systems
+    interviews: 0.004153328741034888
+    ai_reports: 0.01706777996070727
+    nonai_pooled: 0.013111171810980607
+    nonai_tech_weighted: 0.011949221875187325
+  - cluster_id: 29
+    label: Improved Comprehension of Complexity
+    interviews: 0.02076664370517444
+    ai_reports: 0.01043713163064833
+    nonai_pooled: 0.012564872985523081
+    nonai_tech_weighted: 0.015139280743930044
+  - cluster_id: 30
+    label: Improved Resource Management
+    interviews: 0.008245877061469266
+    ai_reports: 0.008718074656188604
+    nonai_pooled: 0.0065555859054903035
+    nonai_tech_weighted: 0.008464653176264585
+  - cluster_id: 31
+    label: Societal Benefits of Emerging Technologies
+    interviews: 0.005146075610843227
+    ai_reports: 0.016453831041257368
+    nonai_pooled: 0.014067194755531276
+    nonai_tech_weighted: 0.01772753227044831
+  - cluster_id: 32
+    label: Enhanced Process Efficiency
+    interviews: 0.11086348717533126
+    ai_reports: 0.020260314341846757
+    nonai_pooled: 0.015842665938268233
+    nonai_tech_weighted: 0.021274229515652034
+  - cluster_id: 33
+    label: Awareness and Understanding of Technologies
+    interviews: 0.010170590380485433
+    ai_reports: 0.01424361493123772
+    nonai_pooled: 0.012838022398251844
+    nonai_tech_weighted: 0.021678101742460248
+  - cluster_id: 34
+    label: Improved Health Outcomes
+    interviews: 0.002410956683820252
+    ai_reports: 0.0073673870333988214
+    nonai_pooled: 0.012838022398251844
+    nonai_tech_weighted: 0.005883706640546238
+  - cluster_id: 35
+    label: Enhanced Decision-Making Processes
+    interviews: 0.0012763888326107217
+    ai_reports: 0.007981335952848723
+    nonai_pooled: 0.009150505326413549
+    nonai_tech_weighted: 0.01001769339087089
+  - cluster_id: 36
+    label: Privacy and Security Enhancement
+    interviews: 0.004923214068641355
+    ai_reports: 0.019523575638506877
+    nonai_pooled: 0.0071018847309478285
+    nonai_tech_weighted: 0.012885591107159191
+  - cluster_id: 37
+    label: Enhanced Public Engagement and Alignment
+    interviews: 0.0014587300944122533
+    ai_reports: 0.018050098231827114
+    nonai_pooled: 0.016935263589183285
+    nonai_tech_weighted: 0.020319605206870116
+  - cluster_id: 38
+    label: Enhanced Research Impact and Awareness
+    interviews: 0.009258884071477775
+    ai_reports: 0.01755893909626719
+    nonai_pooled: 0.02909041245561322
+    nonai_tech_weighted: 0.016108254304968476
+  - cluster_id: 39
+    label: Enhanced Information Accessibility
+    interviews: 0.023359941650796225
+    ai_reports: 0.0073673870333988214
+    nonai_pooled: 0.012838022398251844
+    nonai_tech_weighted: 0.014123815230843492
+  - cluster_id: 40
+    label: Enhanced Healthcare Solutions
+    interviews: 0.0031403217310263785
+    ai_reports: 0.004174852652259332
+    nonai_pooled: 0.03619229718656105
+    nonai_tech_weighted: 0.017660432351082406
+  - cluster_id: 41
+    label: Value of Diverse Perspectives
+    interviews: 0.005328416872644758
+    ai_reports: 0.012156188605108056
+    nonai_pooled: 0.015023217700081944
+    nonai_tech_weighted: 0.01301516600388745
+  - cluster_id: 42
+    label: Enhanced Accountability in Governance
+    interviews: 0.002978240609425017
+    ai_reports: 0.010928290766208252
+    nonai_pooled: 0.005872712373668397
+    nonai_tech_weighted: 0.008457492481702656
+  - cluster_id: 43
+    label: Public Engagement with Science
+    interviews: 0.0022488755622188904
+    ai_reports: 0.015839882121807466
+    nonai_pooled: 0.017208413001912046
+    nonai_tech_weighted: 0.014229059807081237
+  - cluster_id: 44
+    label: Environmental Sustainability Benefits
+    interviews: 0.006361684022853438
+    ai_reports: 0.00712180746561886
+    nonai_pooled: 0.023081125375580443
+    nonai_tech_weighted: 0.029406381108489883
+  - cluster_id: 45
+    label: Enhanced Health Benefits
+    interviews: 0.011143077110093602
+    ai_reports: 0.016208251473477406
+    nonai_pooled: 0.024446872439224256
+    nonai_tech_weighted: 0.013327537639894799
+  - cluster_id: 46
+    label: Enhanced Decision-Making Capabilities
+    interviews: 0.004153328741034888
+    ai_reports: 0.010928290766208252
+    nonai_pooled: 0.018301010652827097
+    nonai_tech_weighted: 0.014424155237189923
+  - cluster_id: 47
+    label: Enhanced Data Comprehension
+    interviews: 0.00024312168240204221
+    ai_reports: 0.008963654223968566
+    nonai_pooled: 0.00040972411909314397
+    nonai_tech_weighted: 0.0008399284570333049
+  - cluster_id: 48
+    label: Enhanced Regulatory Frameworks
+    interviews: 0.0014384699542120832
+    ai_reports: 0.004788801571709233
+    nonai_pooled: 0.011745424747336794
+    nonai_tech_weighted: 0.015213270426305053
+  - cluster_id: 49
+    label: Enhanced Access to Services
+    interviews: 0.008164836500668585
+    ai_reports: 0.011419449901768172
+    nonai_pooled: 0.007784758262769735
+    nonai_tech_weighted: 0.005252384526286318
+  - cluster_id: 50
+    label: Enhanced Diagnostic Precision
+    interviews: 0.010656833745289517
+    ai_reports: 0.02087426326129666
+    nonai_pooled: 0.0076481835564053535
+    nonai_tech_weighted: 0.004957967350330312
+  - cluster_id: 51
+    label: Empowerment through Data Privacy
+    interviews: 0.0012763888326107217
+    ai_reports: 0.0137524557956778
+    nonai_pooled: 0.0001365747063643813
+    nonai_tech_weighted: 3.8284839203675343e-05
+  - cluster_id: 52
+    label: Community Engagement Enhancement
+    interviews: 0.004558531545038292
+    ai_reports: 0.019032416502946955
+    nonai_pooled: 0.012018574160065555
+    nonai_tech_weighted: 0.010948035169210361
+  - cluster_id: 53
+    label: Public Trust in Emerging Technologies
+    interviews: 0.0044167105636371004
+    ai_reports: 0.026768172888015716
+    nonai_pooled: 0.014340344168260038
+    nonai_tech_weighted: 0.014056234795896908
+  - cluster_id: 54
+    label: Enhanced Energy Solutions
+    interviews: 0.002431216824020422
+    ai_reports: 0.0033153241650294694
+    nonai_pooled: 0.022944550669216062
+    nonai_tech_weighted: 0.02893699623606144
+  - cluster_id: 55
+    label: Enhanced Data Trustworthiness
+    interviews: 0.00018234126180153166
+    ai_reports: 0.011542239685658153
+    nonai_pooled: 0.0
+    nonai_tech_weighted: 0.0
+  - cluster_id: 56
+    label: Improved Stakeholder Collaboration
+    interviews: 0.012784148466307387
+    ai_reports: 0.007858546168958742
+    nonai_pooled: 0.013657470636438131
+    nonai_tech_weighted: 0.010878486215136323
+  - cluster_id: 57
+    label: Improved Efficiency in Healthcare
+    interviews: 0.03138295717006362
+    ai_reports: 0.016453831041257368
+    nonai_pooled: 0.003004643540016389
+    nonai_tech_weighted: 0.0034574015098639893
+  - cluster_id: 58
+    label: Minimized Risks and Errors
+    interviews: 0.02105028566797682
+    ai_reports: 0.01669941060903733
+    nonai_pooled: 0.027861240098333788
+    nonai_tech_weighted: 0.029306478372260525
+  - cluster_id: 59
+    label: Enhanced Public Understanding
+    interviews: 0.0009319664492078285
+    ai_reports: 0.0069990176817288806
+    nonai_pooled: 0.011199125921879268
+    nonai_tech_weighted: 0.013714140748569187
+  - cluster_id: 60
+    label: Convenience in Daily Life
+    interviews: 0.021090805948377162
+    ai_reports: 0.015839882121807466
+    nonai_pooled: 0.003960666484567058
+    nonai_tech_weighted: 0.007232646378439453
+  - cluster_id: 61
+    label: Diverse Perspectives in Technology
+    interviews: 0.0017626321974148062
+    ai_reports: 0.015348722986247544
+    nonai_pooled: 0.0071018847309478285
+    nonai_tech_weighted: 0.007605434482262967
+  - cluster_id: 62
+    label: Medical Advancements and Innovations
+    interviews: 0.0028769399084241664
+    ai_reports: 0.0015962671905697446
+    nonai_pooled: 0.014886642993717563
+    nonai_tech_weighted: 0.009085153139253092
+  - cluster_id: 63
+    label: Accountability in Research Practices
+    interviews: 8.104056080068074e-05
+    ai_reports: 0.0030697445972495086
+    nonai_pooled: 0.00518983884184649
+    nonai_tech_weighted: 0.0027674947289142576
+  - cluster_id: 64
+    label: Empowerment in Decision-Making
+    interviews: 0.013169091130110621
+    ai_reports: 0.011296660117878193
+    nonai_pooled: 0.01037967768369298
+    nonai_tech_weighted: 0.009212209733854676
+  - cluster_id: 65
+    label: Enhanced Societal Benefits
+    interviews: 0.014384699542120832
+    ai_reports: 0.01669941060903733
+    nonai_pooled: 0.01338432122370937
+    nonai_tech_weighted: 0.013746871938741375
+  - cluster_id: 66
+    label: Equitable Access to Healthcare Services
+    interviews: 0.0023096559828194013
+    ai_reports: 0.004788801571709233
+    nonai_pooled: 0.009423654739142312
+    nonai_tech_weighted: 0.0065254685837208126
+  - cluster_id: 67
+    label: Enhanced Communication Benefits
+    interviews: 0.020564042303172738
+    ai_reports: 0.008104125736738703
+    nonai_pooled: 0.013247746517344988
+    nonai_tech_weighted: 0.014383328002250825
+  - cluster_id: 68
+    label: Climate Change Mitigation Strategies
+    interviews: 0.002714858786822805
+    ai_reports: 0.0027013752455795677
+    nonai_pooled: 0.024310297732859875
+    nonai_tech_weighted: 0.03645726090629577
+  - cluster_id: 69
+    label: Enhanced Data Sharing Willingness
+    interviews: 0.0016815916366141254
+    ai_reports: 0.008718074656188604
+    nonai_pooled: 0.0032777929527451517
+    nonai_tech_weighted: 0.0018004918146926612
+  - cluster_id: 70
+    label: Enhanced Transportation Accessibility and Convenience
+    interviews: 0.0008104056080068074
+    ai_reports: 0.028364440078585462
+    nonai_pooled: 0.0008194482381862879
+    nonai_tech_weighted: 0.0011608804667382615
+  - cluster_id: 71
+    label: Innovation and Problem-Solving Potential
+    interviews: 0.07093075084079582
+    ai_reports: 0.0275049115913556
+    nonai_pooled: 0.035782573067467904
+    nonai_tech_weighted: 0.04237604592404322
+  - cluster_id: 72
+    label: Enhanced Understanding and Awareness
+    interviews: 0.019388954171562868
+    ai_reports: 0.011173870333988213
+    nonai_pooled: 0.018983884184649004
+    nonai_tech_weighted: 0.017627119779996835
+  - cluster_id: 73
+    label: Economic Growth Potential
+    interviews: 0.01412131771951862
+    ai_reports: 0.01031434184675835
+    nonai_pooled: 0.016115815350996994
+    nonai_tech_weighted: 0.027093110627445134
+  - cluster_id: 74
+    label: Trust and Credibility in Processes
+    interviews: 0.02599375987681835
+    ai_reports: 0.02455795677799607
+    nonai_pooled: 0.010516252390057362
+    nonai_tech_weighted: 0.013019867197407484
+  concern_lens_table:
+  - lens: Safety and Well-being
+    interviews: 0.08196046525992447
+    ai_reports: 0.07003056297850328
+    nonai_pooled: 0.16993548285107582
+    nonai_tech_weighted: 0.16356095310060026
+  - lens: Trust and Mistrust
+    interviews: 0.13664459833588755
+    ai_reports: 0.13554990436747344
+    nonai_pooled: 0.11957166382792307
+    nonai_tech_weighted: 0.1186663537733044
+  - lens: Accountability and Oversight
+    interviews: 0.07145330689421153
+    ai_reports: 0.08765521214792973
+    nonai_pooled: 0.07635523532909998
+    nonai_tech_weighted: 0.07663747594447871
+  - lens: Privacy and Data Security
+    interviews: 0.07859992052172587
+    ai_reports: 0.18232695976868415
+    nonai_pooled: 0.05267744629873582
+    nonai_tech_weighted: 0.06309017790761616
+  - lens: Inequality and Access
+    interviews: 0.10943081678406678
+    ai_reports: 0.09108183510633791
+    nonai_pooled: 0.07638312639958011
+    nonai_tech_weighted: 0.07946598560955848
+  - lens: Innovation Versus Regulation
+    interviews: 0.07638461841183061
+    ai_reports: 0.06656243716104532
+    nonai_pooled: 0.09014647347104128
+    nonai_tech_weighted: 0.08807291017230551
+  - lens: Public Engagement
+    interviews: 0.12468360955208088
+    ai_reports: 0.11351601992236839
+    nonai_pooled: 0.11461864573088168
+    nonai_tech_weighted: 0.11574431071450157
+  - lens: Social Impacts
+    interviews: 0.13830628731326752
+    ai_reports: 0.09134421254531697
+    nonai_pooled: 0.11095415745690303
+    nonai_tech_weighted: 0.12738302268182117
+  - lens: Long-Term Implications
+    interviews: 0.11060803924616412
+    ai_reports: 0.07728572315854074
+    nonai_pooled: 0.09833887341843507
+    nonai_tech_weighted: 0.0975758221712572
+  - lens: Ethical Considerations
+    interviews: 0.07192833768084063
+    ai_reports: 0.08464713284380003
+    nonai_pooled: 0.09101889521632417
+    nonai_tech_weighted: 0.06980298792455655
+  benefit_lens_table:
+  - lens: Health and Wellbeing
+    interviews: 0.11367343039079555
+    ai_reports: 0.11721164463555603
+    nonai_pooled: 0.1776131967684852
+    nonai_tech_weighted: 0.12134228950941187
+  - lens: Public Engagement and Inclusion
+    interviews: 0.1375018123225446
+    ai_reports: 0.13685589926617842
+    nonai_pooled: 0.13109389941384061
+    nonai_tech_weighted: 0.13372788820167023
+  - lens: Technology Efficiency
+    interviews: 0.18192752866379816
+    ai_reports: 0.1415596675251595
+    nonai_pooled: 0.08534319308572236
+    nonai_tech_weighted: 0.08781200049027407
+  - lens: Trust and Transparency
+    interviews: 0.06612074550629835
+    ai_reports: 0.11492469688964588
+    nonai_pooled: 0.06932196963348311
+    nonai_tech_weighted: 0.07129410769918737
+  - lens: Economic Impact
+    interviews: 0.09508889399462395
+    ai_reports: 0.07977413980241584
+    nonai_pooled: 0.09159699323279996
+    nonai_tech_weighted: 0.10847624410791148
+  - lens: Informed Decision-Making
+    interviews: 0.07941326179680043
+    ai_reports: 0.09164102670851783
+    nonai_pooled: 0.08130181612050426
+    nonai_tech_weighted: 0.07828009991989696
+  - lens: Education and Skill Development
+    interviews: 0.12277676624755626
+    ai_reports: 0.0833566413263837
+    nonai_pooled: 0.09017352526083344
+    nonai_tech_weighted: 0.09734164875252957
+  - lens: Access and Equity
+    interviews: 0.0901249630690718
+    ai_reports: 0.08690808594172438
+    nonai_pooled: 0.06384474781183834
+    nonai_tech_weighted: 0.0610959382321332
+  - lens: Improved Data and Research Quality
+    interviews: 0.056051393007952775
+    ai_reports: 0.08822370744797622
+    nonai_pooled: 0.08482360910364893
+    nonai_tech_weighted: 0.07807957828760254
+  - lens: Environmental Sustainability
+    interviews: 0.018273840747233244
+    ai_reports: 0.0188135667561291
+    nonai_pooled: 0.07941812199676611
+    nonai_tech_weighted: 0.10795937532387877
+  - lens: Safety and Risk Management
+    interviews: 0.03904736425332492
+    ai_reports: 0.0407309237003131
+    nonai_pooled: 0.045468927572077676
+    nonai_tech_weighted: 0.05459082947550401
+  crosscut_table:
+  - corpus: interviews
+    share_in_cross_cutting: 0.7073456968994495
+  - corpus: AI reports
+    share_in_cross_cutting: 0.6328487472935355
+  - corpus: non-AI reports
+    share_in_cross_cutting: 0.7256469098678484
