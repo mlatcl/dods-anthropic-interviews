@@ -1,0 +1,16 @@
+- Name: corpus
+  n_interviews: 4733
+  n_chunks: 40993
+  mean_sections_found: 8.95605324318614
+  n_short_skips: 1415
+  n_content_warning_interviews: 161
+  section_found_rates:
+    last_use: 0.9983097401225438
+    memorable: 0.9991548700612719
+    better: 0.9807732938939362
+    worse: 0.9930276780054933
+    uneasy: 0.9978871751531798
+    help_change: 0.9978871751531798
+    keep: 0.9938728079442214
+    anthropic: 0.9976758926684978
+    anything_else: 0.9974646101838157

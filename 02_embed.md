@@ -130,12 +130,20 @@ review:
       skip_empty: extraction_phrases
       filled_key: embedding
       batch: 200
-      concurrency: 8
+      # Each unit call is ~2k tokens. Eight concurrent callers saturate the
+      # text-embedding-3-large 1M TPM cap; retry then waits the window out.
+      concurrency: 4
       target: embedded_phrases
       compute:
         function: llm_embed_extraction_phrases
         field: embedded_phrases
         refresh: true
+        # Prefetch default is four threads of 256-text batches; with populate
+        # concurrency that burst saturates the 1M TPM cap. One worker paces
+        # the unique-text prefetch; retries then wait out remaining 429s.
+        args:
+          workers: 1
+          batch_size: 100
         row_args:
           extraction_phrases: extraction_phrases
           model: embedding_model
