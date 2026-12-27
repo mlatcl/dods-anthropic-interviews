@@ -3,7 +3,7 @@ id: "2026-12-27_07-linked-corpus-grain"
 title: "07_linked ran as one corpus call instead of the LLM populate batch path"
 class: 1
 owner: "Neil Lawrence"
-status: "Analysed"
+status: "Closed"
 created: "2026-12-27"
 last_updated: "2026-12-27"
 incident_date: "2026-12-27"
@@ -68,6 +68,10 @@ most the current populate batch, with earlier interviews already on disk.
 - 2026-12-27 ~14:41 — Run stopped with `referia stop --now`. In-memory interviews discarded. Disk `links.parquet` and `_linked_cache.yml` unchanged from 2026-12-26.
 - 2026-12-27 — Owner asks why stop discarded interviews. Diagnosis: corpus grain, one populate call, save only at the end.
 - 2026-12-27 — Owner judges `07_linked` misimplemented relative to the LLM populate batch path used by extract and embed, and asks for a CoE, backlog, and rewire.
+- 2026-12-27 15:11 — First interview-grain run starts. Batches reach disk through the run.
+- 2026-12-27 16:15 — Run interrupted with Ctrl-C during a cache write, 2960 of 4733 interviews in. The write had already emptied `_linked_cache.yml`, so the saved interviews were lost. This is a separate fault in the lynguine store writers (see Follow-up outputs).
+- 2026-12-27 19:51 — Full run restarts from an absent cache, without `--refresh`.
+- 2026-12-27 21:18 — Run completes: 4733 interviews, 0 failed.
 
 ## Evidence / metrics
 
@@ -129,6 +133,27 @@ most the current populate batch, with earlier interviews already on disk.
 
 **Root cause(s)**: `07_linked` was implemented as a corpus reduction with an internal LLM loop. The study's populate batch system already provides per-unit calls, disk flush, skip-filled resume, and stop-after-batch. Grain and tests did not enforce that path for later LLM stages.
 
+## Closing evidence
+
+Run `run-20261227T185108Z-39009-abb1`, 2026-12-27 19:51 to 21:18:
+
+- 4733 of 4733 interviews ran, 0 failed, in 1 hour 27 minutes.
+- `links.parquet` holds 12252 links from 3603 interviews. Evidence is `verified`
+  for 11570 and `partial` for 682. The other 1130 interviews have no saved links.
+- Links whose evidence check is `failed` are dropped and not counted, so these
+  figures do not give the overall rate of evidence failures.
+
+Against the restoration checks in question 8:
+
+| Check | Result |
+|---|---|
+| Tripwire tests pass | Met. Architecture, LLM batch, retry, linked and chain tests: 96 passed |
+| Cache rows appear after the first batch | Met. The log shows 238 cache saves, the first within a minute of the start |
+| Resume skips filled interviews | Met by dry run. Without `--refresh`, 0 of 4733 rows are left to run |
+| A stop after a batch leaves its interviews on disk | Not tested on a live run |
+
+The linked evaluations are still not reportable until `08_validate` is hand-coded.
+
 ## Traceability artifacts missing or incorrect
 
 - [x] Missing tenet (WHY) — DODS tenet `populate-unit-is-the-call` records that the populate row is the unit of work; `grain: corpus` is only a singleton reduction
@@ -146,6 +171,8 @@ most the current populate batch, with earlier interviews already on disk.
 
 - [x] Rewire `07_linked` to interview-grain populate with batch flush and cache keyed by `interview_id` — owner: Neil Lawrence — `backlog/bugs/2026-12-27_07-linked-interview-batch.md`
 - [x] Tripwire: LLM stages use populate batch, not corpus internal loops — owner: Neil Lawrence — `backlog/bugs/2026-12-27_llm-stage-batch-tripwire.md`
+
+- [ ] Separate fault, tracked in lynguine and not needed to close this CoE: an interrupted write leaves a store empty — owner: Neil Lawrence — lynguine `backlog/bugs/2026-12-27_interrupted-write-truncates-store.md`
 
 ### Tenets
 
@@ -176,4 +203,4 @@ most the current populate batch, with earlier interviews already on disk.
 - [x] Missing/incorrect traceability artifacts identified
 - [x] Follow-up outputs listed with owners (and created)
 - [x] CoE status updated to Analysed once outputs are created
-- [ ] CoE status updated to Closed once outputs are implemented
+- [x] CoE status updated to Closed once outputs are implemented
