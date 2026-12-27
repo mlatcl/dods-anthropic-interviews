@@ -3,13 +3,13 @@
 from __future__ import annotations
 
 import json
+import logging
 import re
+import time
 import unicodedata
 from typing import Any, Callable, Dict, List, Optional, Sequence
 
 import numpy as np
-import pandas as pd
-
 from _compute._candidate import Spec, candidate, clean_str, is_missing_scalar
 from _compute.access import SECTIONS, SECTION_KEYS, segment_interview
 from _compute.arrays import as_plain_list, flag
@@ -118,13 +118,84 @@ def interview_text_from_chunks(questions: Sequence[Any], answers: Sequence[Any],
     return text[: int(max_chars or 14000)], "\n".join(participant)
 
 
+_CHAT_RETRY_ATTEMPTS = 8
+_CHAT_RETRY_BACKOFF = 2.0
+_CHAT_RETRY_WAIT_RE = re.compile(
+    r"try again in ([0-9]*\.?[0-9]+)\s*(ms|s)?",
+    re.IGNORECASE,
+)
+log = logging.getLogger(__name__)
+
+
+def _retryable_openai_errors() -> tuple:
+    """OpenAI errors that linked chat should retry: 429, timeout, connection."""
+    try:
+        import openai
+    except ImportError:
+        return ()
+    names = ("RateLimitError", "APITimeoutError", "APIConnectionError")
+    return tuple(
+        cls
+        for name in names
+        if isinstance(cls := getattr(openai, name, None), type)
+    )
+
+
+def _chat_retry_wait(exc: BaseException, fallback: float) -> float:
+    """Seconds to wait after a retryable chat error.
+
+    Prefer ``Retry-After``, then a ``try again in 12ms`` hint, never less than
+    ``fallback``. Cap at 60s so a bad header cannot stall a run.
+    """
+    wait = float(fallback)
+    response = getattr(exc, "response", None)
+    headers = getattr(response, "headers", None) or {}
+    retry_after = None
+    if hasattr(headers, "get"):
+        retry_after = headers.get("retry-after") or headers.get("Retry-After")
+    if retry_after is not None:
+        try:
+            wait = max(wait, float(retry_after))
+        except (TypeError, ValueError):
+            pass
+    match = _CHAT_RETRY_WAIT_RE.search(str(exc))
+    if match:
+        amount = float(match.group(1))
+        unit = (match.group(2) or "s").lower()
+        hinted = amount / 1000.0 if unit == "ms" else amount
+        wait = max(wait, hinted)
+    return min(max(wait, 0.05), 60.0)
+
+
+def _chat_create_with_retry(client: Any, **kwargs: Any):
+    retryable = _retryable_openai_errors()
+    attempts = _CHAT_RETRY_ATTEMPTS
+    for attempt in range(attempts):
+        try:
+            return client.chat.completions.create(**kwargs)
+        except retryable as exc:
+            if attempt >= attempts - 1:
+                raise
+            wait = _chat_retry_wait(exc, fallback=_CHAT_RETRY_BACKOFF ** attempt)
+            log.warning(
+                "Chat call failed (%s/%s): %s; retrying in %.2fs",
+                attempt + 1,
+                attempts,
+                exc,
+                wait,
+            )
+            time.sleep(wait)
+    raise RuntimeError("chat retry loop exited without a response")
+
+
 def _complete_json(model: str, temperature: float) -> Callable[[list], str]:
     from openai import OpenAI
 
     client = OpenAI()
 
     def complete(messages: list) -> str:
-        response = client.chat.completions.create(
+        response = _chat_create_with_retry(
+            client,
             model=model,
             messages=messages,
             temperature=temperature,
@@ -136,11 +207,28 @@ def _complete_json(model: str, temperature: float) -> Callable[[list], str]:
     return complete
 
 
+def _interview_id_scalar(value: Any) -> str:
+    """Interview id from a series row, which may pack the id as a repeated list."""
+    if isinstance(value, (list, tuple, np.ndarray)):
+        vals = [
+            str(v).strip()
+            for v in value
+            if not is_missing_scalar(v) and str(v).strip()
+        ]
+        if not vals:
+            return ""
+        unique = list(dict.fromkeys(vals))
+        if len(unique) != 1:
+            raise ValueError(f"series row has mixed interview_id values: {unique!r}")
+        return unique[0]
+    return clean_str(value, "")
+
+
 @candidate(
     "extract_linked_evaluations",
     Spec(
         inputs={
-            "interview_ids": "sequence",
+            "interview_id": "any",
             "questions": "sequence",
             "answers": "sequence",
             "sections": "sequence",
@@ -154,12 +242,12 @@ def _complete_json(model: str, temperature: float) -> Callable[[list], str]:
             "n_verified": "int",
         },
         effect="external",
-        arg_modes=("args", "row_args", "column_args"),
+        arg_modes=("args", "row_args"),
     ),
     note="One linked-evaluation call per interview, with evidence checked against answers.",
 )
 def extract_linked_evaluations(
-    interview_ids: Sequence[Any],
+    interview_id: Any,
     questions: Sequence[Any],
     answers: Sequence[Any],
     sections: Sequence[Any],
@@ -168,48 +256,40 @@ def extract_linked_evaluations(
     linked_max_chars: int = 14000,
     complete: Optional[Callable[[list], str]] = None,
 ) -> Dict[str, Any]:
-    frame = pd.DataFrame({
-        "interview_id": [str(v) for v in interview_ids],
-        "question": list(questions),
-        "answer": list(answers),
-        "section": list(sections),
-    })
-    complete_fn = complete or _complete_json(clean_str(linked_model, "gpt-4o-mini"), float(linked_temperature or 0.0))
+    """Extract links for one interview. Exhausted chat retries raise so populate can retry the row."""
+    iid = _interview_id_scalar(interview_id)
+    if not iid:
+        raise ValueError("extract_linked_evaluations needs an interview_id")
+    complete_fn = complete or _complete_json(
+        clean_str(linked_model, "gpt-4o-mini"), float(linked_temperature or 0.0)
+    )
+    text, source = interview_text_from_chunks(
+        as_plain_list(questions),
+        as_plain_list(answers),
+        as_plain_list(sections),
+        int(linked_max_chars or 14000),
+    )
+    messages = [
+        {"role": "system", "content": SYSTEM_MSG},
+        {"role": "user", "content": LINKED_PROMPT.format(text=text)},
+    ]
+    links = parse_links(complete_fn(messages))
     rows: List[Dict[str, Any]] = []
-    for interview_id, group in frame.groupby("interview_id", sort=False):
-        text, source = interview_text_from_chunks(
-            group["question"], group["answer"], group["section"], int(linked_max_chars or 14000)
-        )
-        messages = [
-            {"role": "system", "content": SYSTEM_MSG},
-            {"role": "user", "content": LINKED_PROMPT.format(text=text)},
-        ]
-        try:
-            links = parse_links(complete_fn(messages))
-        except Exception as exc:
-            links = []
-            rows.append({
-                "link_id": f"{interview_id}::error",
-                "interview_id": interview_id,
-                "item_id": interview_id,
-                "error": f"{type(exc).__name__}: {exc}",
-            })
+    for j, link in enumerate(links):
+        status = check_evidence(link["evidence"], source)
+        if status == "failed":
             continue
-        for j, link in enumerate(links):
-            status = check_evidence(link["evidence"], source)
-            if status == "failed":
-                continue
-            rows.append({
-                "link_id": f"{interview_id}::L{j}",
-                "interview_id": interview_id,
-                "item_id": interview_id,
-                **link,
-                "evidence": " || ".join(link["evidence"]),
-                "evidence_status": status,
-                "tech_word": bool(
-                    find_term(link["benefit"], PRODUCT_WORDS) or find_term(link["concern"], PRODUCT_WORDS)
-                ),
-            })
+        rows.append({
+            "link_id": f"{iid}::L{j}",
+            "interview_id": iid,
+            "item_id": iid,
+            **link,
+            "evidence": " || ".join(link["evidence"]),
+            "evidence_status": status,
+            "tech_word": bool(
+                find_term(link["benefit"], PRODUCT_WORDS) or find_term(link["concern"], PRODUCT_WORDS)
+            ),
+        })
     verified = sum(1 for row in rows if row.get("evidence_status") == "verified")
     return {"links": rows, "n_links": len(rows), "n_verified": verified}
 
