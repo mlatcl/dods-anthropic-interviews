@@ -18,6 +18,7 @@ inherit:
   filename: 07_linked.md
   along: output
   ignore:
+    - cache
     - viewer
     - filters
     - sort
