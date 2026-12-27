@@ -46,10 +46,12 @@ interview ID only, and credit the dataset:
 9. `05_distance` — interview pseudo-documents on the report EMD/MDS map
 10. `06_quotes` — candidate quotes and far-from-report groups
 11. `07_linked` — linked benefit–concern evaluations
-12. `08_validate` — hand-code the linked-evaluation validation sheet
+12. `08_sample` — draw a random sample of interviews to hand-code
+13. `08_validate` — hand-code the sampled links, with the interview alongside
+14. `09_score` — precision from the codes
 
 ```bash
-.venv/bin/referia run --root . --from 00_fetch --to 08_validate \
+.venv/bin/referia run --root . --from 00_fetch --to 09_score \
   --compute-profile development --candidate-path _compute --yes --verbose
 ```
 

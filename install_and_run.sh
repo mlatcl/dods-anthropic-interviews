@@ -228,7 +228,7 @@ echo "Install complete."
 echo "  Activate:  source \"$ROOT/.venv/bin/activate\""
 echo "  Check:     referia check --root \"$ROOT\""
 echo "  Serve:     referia serve --root \"$ROOT\" --host $HOST --port $PORT --compute-profile development --candidate-path _compute"
-echo "  Run:       referia run --root \"$ROOT\" --from 00_fetch --to 08_validate --compute-profile development --candidate-path _compute --yes"
+echo "  Run:       referia run --root \"$ROOT\" --from 00_fetch --to 09_score --compute-profile development --candidate-path _compute --yes"
 
 if [[ "$INSTALL_ONLY" -eq 1 ]]; then
   exit 0

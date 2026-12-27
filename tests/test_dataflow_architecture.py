@@ -24,6 +24,7 @@ READ_ROLES = ("input", "constants", "parameters")
 # Study-specific read-only sidecar keys (CIP-0024 Class B stores).
 READ_ONLY_KEYS = (
     "chunks",
+    "links",
     "roster",
     "phrases",
     "codebook",
