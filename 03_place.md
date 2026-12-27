@@ -125,6 +125,11 @@ review:
     args:
       description: Place
       all: true
+      # Default batch 10 flushes after every ten rows (~300 rows/min). Batch
+      # 2000 amortises save. Concurrency 1 keeps one embedding copy in flight
+      # while the loaded 118k vectors stay frozen out of cycle GC.
+      batch: 2000
+      concurrency: 1
       target: cluster_id
       compute:
         function: place_interview_phrase

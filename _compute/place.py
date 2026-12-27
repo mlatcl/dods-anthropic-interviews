@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import gc
 from pathlib import Path
 from typing import Any, Dict, Optional, Sequence, Tuple
 
@@ -21,6 +22,24 @@ from _compute.arrays import (
 
 _RAW_CACHE: Dict[tuple, np.ndarray] = {}
 _PAPER_CACHE: Dict[str, Dict[str, Any]] = {}
+_GC_FROZEN = False
+
+
+def freeze_loaded_graph() -> None:
+    """Keep generational GC off the loaded 3072-d phrase embeddings.
+
+    Opening ``03_place`` materialises 118378 embeddings. Reviewer ``get_value``
+    then copies each one into a Python list of floats. Cycle GC walks that
+    graph on a 16 GB machine until the place loop falls into swap. Freeze
+    once after the tables are loaded so later collections skip the stable
+    objects. New allocations still collect.
+    """
+    global _GC_FROZEN
+    if _GC_FROZEN:
+        return
+    gc.collect()
+    gc.freeze()
+    _GC_FROZEN = True
 
 
 def _paper_dir(paper_directory: str = "_data/paper") -> Path:
@@ -187,6 +206,7 @@ def assert_paper_snapshot(
         got = sha256_file(path)
         if got != expected:
             raise ValueError(f"snapshot hash mismatch for {name}")
+    freeze_loaded_graph()
     return True
 
 
@@ -232,6 +252,7 @@ def place_interview_phrase(
     paper_cluster_ids: Sequence[Any] = (),
     paper_directory: str = "_data/paper",
 ) -> Dict[str, Any]:
+    freeze_loaded_graph()
     tables = load_paper_place_tables(paper_directory)
     concern_centroids = _or_loaded(concern_centroids, tables["concern_centroids"])
     benefit_centroids = _or_loaded(benefit_centroids, tables["benefit_centroids"])
@@ -336,6 +357,7 @@ def place_back_report_phrases(
     far_quantile: float = 0.05,
     paper_directory: str = "_data/paper",
 ) -> Dict[str, Any]:
+    freeze_loaded_graph()
     tables = load_paper_place_tables(paper_directory)
     paper_embeddings = _or_loaded(paper_embeddings, tables["embeddings"])
     paper_kinds = _or_loaded(paper_kinds, tables["kinds"])
