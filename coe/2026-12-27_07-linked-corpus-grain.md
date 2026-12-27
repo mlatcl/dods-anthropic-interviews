@@ -131,13 +131,14 @@ most the current populate batch, with earlier interviews already on disk.
 
 ## Traceability artifacts missing or incorrect
 
-- [ ] Missing tenet (WHY)
+- [x] Missing tenet (WHY) — DODS tenet `populate-unit-is-the-call` records that the populate row is the unit of work; `grain: corpus` is only a singleton reduction
 - [ ] Missing requirement (WHAT)
 - [x] Missing CIP (HOW) — CIP-0001 states one call per interview, then records the implemented chain as corpus grain
 - [x] Missing backlog task (DO) — the quotes/linked/validate task accepted the corpus wiring
 - [ ] Incorrect/forbidden link direction
 - [ ] Template/runtime drift
 - [x] Other: no tripwire that LLM PopulateButtons use per-unit populate batch keys rather than `grain: corpus`
+- [x] Other: architecture test now checks that corpus-grain buttons omit `all`/`batch`/`concurrency` and that `all: true` buttons declare both batch keys and omit `grain: corpus`
 
 ## Follow-up outputs
 
@@ -145,6 +146,10 @@ most the current populate batch, with earlier interviews already on disk.
 
 - [x] Rewire `07_linked` to interview-grain populate with batch flush and cache keyed by `interview_id` — owner: Neil Lawrence — `backlog/bugs/2026-12-27_07-linked-interview-batch.md`
 - [x] Tripwire: LLM stages use populate batch, not corpus internal loops — owner: Neil Lawrence — `backlog/bugs/2026-12-27_llm-stage-batch-tripwire.md`
+
+### Tenets
+
+- [x] Record the populate-unit grain rule as DODS tenet `populate-unit-is-the-call`, and copy it into this study
 
 ### CIPs
 
@@ -157,6 +162,7 @@ most the current populate batch, with earlier interviews already on disk.
 ### Validation tripwires
 
 - [x] Tests: `07_linked` is not corpus grain; cache index `interview_id`; extract/embed/linked buttons declare `batch` and `concurrency` and omit `grain: corpus`
+- [x] Portable tripwire: `tests/test_dataflow_architecture.py` checks populate grain against batch keys for every stage
 
 ## Checklist
 
