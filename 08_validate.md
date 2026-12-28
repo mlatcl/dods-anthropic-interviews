@@ -8,14 +8,15 @@ permalink: /08_validate/
 referia_config_version: 2
 title: "Validate linked evaluations"
 description: >
-  Address review. Code whether each linked evaluation is real. Precision
-  and recall stay empty until the sheet is coded. Quote text stays local.
-date: 2026-12-26
+  Address review. Read the interview behind each sampled link and code
+  whether the link is real. Precision stays empty until the sheet is
+  coded and 09_score has run. Quote text stays local.
+date: 2026-12-27
 seq: 80
 
 inherit:
   directory: .
-  filename: 07_linked.md
+  filename: 08_sample.md
   along: output
   ignore:
     - cache
@@ -25,64 +26,108 @@ inherit:
     - display
 
 display:
-  layout: inline_list
-  list_page_size: 20
+  layout: side_by_side
 
-parameters:
+# The coder's answers, one row per page. Holds notes on interviews, so it
+# stays local.
+output:
   type: yaml
-  directory: _data/08_validate
-  filename: parameters.yml
-  index: index
-  select: anthropic-interviews-v1
-
-cache:
-  type: yaml
-  filename: _validation_cache.yml
-  directory: _data/08_validate
+  filename: validation_codes.yml
+  directory: _data/corpus
   index: link_id
   strict_columns: false
   columns:
     - link_is_real
     - link_notes
-    - n_missed_links
-
-output:
-  type: yaml
-  filename: validation.yml
-  directory: _data/corpus
-  index: Name
-  select: corpus
-  strict_columns: false
-  columns:
-    - links_judged
-    - true_links
-    - precision
-    - recall
-    - n_missed_links
-    - validation_notes
 
 viewer:
+  - type: Section
+    title: What to look for, and how to code
+    args:
+      open: false
+    entries:
+      - liquid: |
+          **What a link is.** The participant connects a **benefit** of AI
+          with a **concern** about AI in their own reasoning. For example, the
+          same use helps and harms, a benefit only holds under a condition, or
+          a short-term gain undermines something longer-term.
+
+          The interview asks for good and bad experiences separately, so most
+          interviews contain both. Both appearing is not a link. Look for the
+          participant joining them: "but", "only if", "which means", "the
+          problem is that it also".
+
+          **How to code**
+
+          1. Read the link and the evidence quoted for it.
+          2. Open the interview below and find the evidence, which is
+             highlighted. Read the answers around it, and any others you need
+             to understand what the participant meant.
+          3. Choose a code, and save.
+          4. Move to the next page. Links from one interview come one after
+             another.
+
+          You are only judging the links shown. You do not need to look for
+          links the model missed.
+
+          | Code | Use it when |
+          |---|---|
+          | **yes** | The participant states or clearly implies the connection, and the benefit and concern are a fair summary of it |
+          | **no** | They mention both without connecting them, the connection is the interviewer's, or the benefit or concern misstates what they said |
+          | **unclear** | You cannot decide, even after reading the rest of the interview. Say why in the notes. It counts as not real in the precision |
+
+          Judge whether the link is real, not whether you agree with it. If
+          the link is real but its type or wording is slightly off, code
+          **yes** and say so in the notes.
+
+          Do not try to identify participants. Cite them by interview ID only.
+
   - liquid: |
-      ## Access / Assess / Address
+      {{ position }}
 
-      **Access.** Linked evaluations inherited from `07_linked`.
+  - liquid: |
+      ## Is this link real?
 
-      **Assess.** Hand codes on each link: real or not.
+      **Benefit:** {{ benefit | escape }}
 
-      **Address.** Precision from coded rows. Recall needs interview-level
-      missed-link counts. Nothing from linked evaluations is reportable
-      until this sheet is coded.
+      **Concern:** {{ concern | escape }}
 
-      Cite participants by interview ID only.
+      **How the model says they are connected:** {{ relationship | escape }}
 
-execute:
-  - _score
+      ### Evidence quoted from the participant
+      {% assign quotes = evidence | split: " || " %}{% for quote in quotes %}
+      > {{ quote | escape | newline_to_br | strip_newlines }}
+      {% endfor %}
+      {% if evidence_status == "partial" %}
+      **Only some of this evidence was found in the participant's answers.**
+      Check the quotes against the interview.
+      {% endif %}
+
+  - type: Section
+    title: More about this link
+    args:
+      open: false
+    entries:
+      - liquid: |
+          | Detail | Model's answer |
+          |---|---|
+          | Kind of link | {{ link_type | replace: "_", " " }} |
+          | Basis | {{ basis | replace: "_", " " }} |
+          | How they respond to the tension | {{ response | default: "none given" | escape }} |
+          | Kind of response | {{ response_type | replace: "_", " " }} |
+
+  - type: Section
+    title: Read the interview
+    args:
+      open: false
+    entries:
+      - liquid: "{{ interview_text }}"
 
 review:
   - type: Dropdown
     field: link_is_real
     args:
-      description: Link is real
+      description: Does the participant connect this benefit and concern?
       options:
         - ""
         # Quoted: bare yes/no load as YAML booleans, which the scorer cannot read.
@@ -93,44 +138,13 @@ review:
   - type: Textarea
     field: link_notes
     args:
-      description: Validation notes
+      description: Why, if it was not obvious
       rows: 2
 
-  - type: BoundedIntText
-    field: n_missed_links
-    args:
-      description: Missed links across coded interviews
-      min: 0
-      max: 1000
-
-  - type: PopulateButton
-    field: _score
-    args:
-      grain: corpus
-      description: Score validation
-      target: precision
-      compute:
-        function: score_linked_validation
-        field:
-          - links_judged
-          - true_links
-          - precision
-          - recall
-        refresh: true
-        column_args:
-          link_is_real: link_is_real
-        row_args:
-          n_missed_links: n_missed_links
-
   - type: SaveButton
-
-  - type: Textarea
-    field: validation_notes
-    args:
-      description: Sheet notes
 
 ---
 
 # Validate linked evaluations
 
-Hand-code linked evaluations. Quote text stays local.
+Hand-code the links in the sample drawn by `08_sample`. Quote text stays local.

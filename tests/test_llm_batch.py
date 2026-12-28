@@ -52,8 +52,8 @@ def test_07_linked_is_interview_grain():
     assert "store_args" not in compute
 
 
-def test_08_validate_still_inherits_linked_output():
-    inherit = _stage("08_validate.md")["inherit"]
+def test_08_sample_inherits_linked_output():
+    inherit = _stage("08_sample.md")["inherit"]
     assert inherit["filename"] == "07_linked.md"
     assert inherit["along"] == "output"
     assert "cache" in inherit["ignore"]

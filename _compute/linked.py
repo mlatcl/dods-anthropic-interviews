@@ -299,39 +299,51 @@ def extract_linked_evaluations(
     Spec(
         inputs={
             "link_is_real": "sequence",
-            "n_missed_links": "any",
+            "interview_ids": "sequence",
+            "missed_links": "sequence",
         },
         outputs={
             "links_judged": "int",
             "true_links": "int",
             "precision": "float",
             "recall": "float",
+            "n_missed_links": "int",
+            "interviews_read": "int",
         },
         effect="pure",
-        arg_modes=("args", "row_args", "column_args"),
+        arg_modes=("args", "column_args"),
     ),
-    note="Precision from coded link rows. Recall stays empty until interview-level misses are coded.",
+    note="Precision from coded link rows. Recall covers only interviews read for missed links.",
 )
 def score_linked_validation(
     link_is_real: Sequence[Any] = (),
-    n_missed_links: Any = 0,
+    interview_ids: Sequence[Any] = (),
+    missed_links: Sequence[Any] = (),
 ) -> Dict[str, Any]:
-    judged_flags = [
-        str(v).strip()
-        for v in link_is_real
-        if not is_missing_scalar(v) and str(v).strip()
-    ]
-    yes = [v.lower().startswith("y") for v in judged_flags]
-    tp = int(sum(yes))
-    judged = int(len(judged_flags))
-    missed = 0
-    try:
-        missed = int(float(n_missed_links or 0))
-    except (TypeError, ValueError):
-        missed = 0
+    """Score the coded links.
+
+    Precision uses every coded link. Recall uses only interviews that have
+    been read for missed links, so that true links from unread interviews do
+    not inflate it. *missed_links* is given once per interview, where 0 is an
+    answer and blank means not read. Without it recall stays empty.
+    """
+    codes = [clean_str(v).lower() for v in link_is_real]
+    judged = sum(bool(v) for v in codes)
+    real = [v.startswith("y") for v in codes]
+    tp = sum(real)
+
+    missed: Dict[str, int] = {}
+    for iid, count in zip(interview_ids, missed_links):
+        if clean_str(count):
+            missed[str(iid)] = missed.get(str(iid), 0) + int(float(count))
+    n_missed = sum(missed.values())
+    tp_read = sum(ok for ok, iid in zip(real, interview_ids) if str(iid) in missed)
+    found = tp_read + n_missed
     return {
         "links_judged": judged,
         "true_links": tp,
         "precision": (tp / judged) if judged else float("nan"),
-        "recall": (tp / (tp + missed)) if (tp + missed) else float("nan"),
+        "recall": (tp_read / found) if found else float("nan"),
+        "n_missed_links": n_missed,
+        "interviews_read": len(missed),
     }

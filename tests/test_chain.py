@@ -178,16 +178,37 @@ def test_pseudo_documents_map_repeated_phrase_rows():
 
 
 def test_validation_ignores_uncoded_missing_links():
-    empty = score_linked_validation([None, float("nan"), ""], n_missed_links=None)
+    empty = score_linked_validation([None, float("nan"), ""], ["a", "a", "b"], [None, "", float("nan")])
     assert empty["links_judged"] == 0
     assert empty["true_links"] == 0
     assert empty["precision"] != empty["precision"]
     assert empty["recall"] != empty["recall"]
-    coded = score_linked_validation(["yes", "no", None, float("nan")], n_missed_links=1)
+    coded = score_linked_validation(["yes", "no", None, float("nan")], ["a", "a", "b", "b"], ["1", None, "0", ""])
     assert coded["links_judged"] == 2
     assert coded["true_links"] == 1
     assert coded["precision"] == pytest.approx(0.5)
     assert coded["recall"] == pytest.approx(0.5)
+    assert coded["n_missed_links"] == 1
+    assert coded["interviews_read"] == 2
+
+
+def test_recall_needs_missed_link_counts():
+    # Blank is "not read yet"; zero is an answer.
+    unread = score_linked_validation(["yes", "yes"], ["a", "a"], [None, ""])
+    assert unread["recall"] != unread["recall"]
+    precision_only = score_linked_validation(["yes", "no"])
+    assert precision_only["precision"] == 0.5
+    assert precision_only["recall"] != precision_only["recall"]
+    assert score_linked_validation(["yes", "yes"], ["a", "a"], ["0", None])["recall"] == 1.0
+
+
+def test_recall_ignores_links_from_interviews_not_read():
+    # Only interview a was read: one real link found, one missed.
+    scored = score_linked_validation(
+        ["yes", "yes", "yes", "yes"], ["a", "b", "b", "b"], ["1", None, None, None]
+    )
+    assert scored["true_links"] == 4 and scored["precision"] == 1.0
+    assert scored["recall"] == pytest.approx(0.5)
 
 
 def test_assign_one_picks_nearest_centroid():
