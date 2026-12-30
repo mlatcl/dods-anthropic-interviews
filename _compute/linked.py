@@ -36,7 +36,7 @@ Find every place where the PARTICIPANT explicitly connects a BENEFIT of AI with 
 STRICT RULES:
 1. Only links the participant states or clearly implies in their own reasoning ("but", "which means", "only if", "the problem is that it also..."). Do NOT pair a benefit and a concern just because both appear in the interview. The interview deliberately asks for good and bad experiences separately, so most interviews contain both without linking them.
 2. The interviewer's words are context only. Never use them as evidence.
-3. Write "benefit" and "concern" as short general phrases (3-10 words) that could apply to ANY technology: remove all technology-specific references (AI, Claude, ChatGPT, coding agent, etc.). Examples: "faster software development" / "loss of understanding of own work"; "accessible expert advice" / "misplaced trust in confident answers".
+3. Write "benefit" and "concern" as short general phrases (3-10 words) that could apply to ANY technology: remove all technology-specific references (AI, Claude, ChatGPT, coding agent, etc.). Examples: "quicker journeys to work" / "more noise for nearby residents"; "cheaper weekly food shopping" / "fewer independent local shops".
 4. "evidence" must be 1-2 passages copied EXACTLY from the participant's answers (same words, same spelling, including typos), each a contiguous span of at most 60 words. No paraphrase, no ellipses inside a span.
 5. If they describe how they handle the tension (a rule, a boundary, a checking habit, a change in practice, or something they want institutions to do), summarise it in "response"; otherwise null.
 
@@ -64,6 +64,17 @@ _QUOTES = str.maketrans({
 def normalise(s: str) -> str:
     s = unicodedata.normalize("NFKC", str(s)).translate(_QUOTES).lower()
     return re.sub(r"\s+", " ", s).strip()
+
+
+def prompt_examples(prompt: str = LINKED_PROMPT) -> set[str]:
+    """The example phrases quoted in the prompt's "Examples:" line, normalised."""
+    line = re.search(r"Examples:(.*)", prompt)
+    return {normalise(p) for p in re.findall(r'"([^"]+)"', line.group(1))} if line else set()
+
+
+def count_prompt_examples(links: Sequence[dict], examples: set[str]) -> int:
+    """Links whose benefit or concern is exactly one of the prompt's examples."""
+    return sum(1 for x in links if {normalise(x["benefit"]), normalise(x["concern"])} & examples)
 
 
 def check_evidence(evidence: Sequence[str], source: str) -> str:
@@ -240,6 +251,7 @@ def _interview_id_scalar(value: Any) -> str:
             "links": "any",
             "n_links": "int",
             "n_verified": "int",
+            "n_prompt_examples": "int",
         },
         effect="external",
         arg_modes=("args", "row_args"),
@@ -291,7 +303,12 @@ def extract_linked_evaluations(
             ),
         })
     verified = sum(1 for row in rows if row.get("evidence_status") == "verified")
-    return {"links": rows, "n_links": len(rows), "n_verified": verified}
+    return {
+        "links": rows,
+        "n_links": len(rows),
+        "n_verified": verified,
+        "n_prompt_examples": count_prompt_examples(rows, prompt_examples()),
+    }
 
 
 @candidate(
