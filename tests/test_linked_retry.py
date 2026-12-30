@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 from types import SimpleNamespace
 
 import pytest
@@ -106,3 +107,27 @@ def test_extract_linked_raises_when_complete_fails():
             sections=["uneasy"],
             complete=boom,
         )
+
+
+def test_both_prompt_copies_have_the_same_examples():
+    from dialogue_interviews import linked as notebook_copy
+
+    examples = linked.prompt_examples()
+    assert len(examples) == 4
+    assert linked.prompt_examples(notebook_copy.LINKED_PROMPT) == examples
+    assert linked.prompt_examples(notebook_copy.LINKED_PROMPT_REPORT) == examples
+
+
+def test_a_copied_example_is_counted_and_kept_but_a_near_match_is_not():
+    example = "quicker journeys to work"
+    assert example in linked.prompt_examples()
+
+    def run(benefit):
+        reply = json.dumps({"links": [{"benefit": benefit, "concern": "more to check", "evidence": [QUOTE]}]})
+        return linked.extract_linked_evaluations(
+            interview_id="iv1", questions=["Q"], answers=[QUOTE], sections=["better"], complete=lambda _m: reply
+        )
+
+    copied, near = run(example.capitalize()), run(example + " and home")
+    assert (copied["n_links"], copied["n_prompt_examples"]) == (1, 1)
+    assert (near["n_links"], near["n_prompt_examples"]) == (1, 0)

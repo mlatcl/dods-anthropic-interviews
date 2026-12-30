@@ -62,7 +62,7 @@ Find every place where the PARTICIPANT explicitly connects a BENEFIT of AI with 
 STRICT RULES:
 1. Only links the participant states or clearly implies in their own reasoning ("but", "which means", "only if", "the problem is that it also..."). Do NOT pair a benefit and a concern just because both appear in the interview. The interview deliberately asks for good and bad experiences separately, so most interviews contain both without linking them.
 2. The interviewer's words are context only. Never use them as evidence.
-3. Write "benefit" and "concern" as short general phrases (3-10 words) that could apply to ANY technology: remove all technology-specific references (AI, Claude, ChatGPT, coding agent, etc.). Examples: "faster software development" / "loss of understanding of own work"; "accessible expert advice" / "misplaced trust in confident answers".
+3. Write "benefit" and "concern" as short general phrases (3-10 words) that could apply to ANY technology: remove all technology-specific references (AI, Claude, ChatGPT, coding agent, etc.). Examples: "quicker journeys to work" / "more noise for nearby residents"; "cheaper weekly food shopping" / "fewer independent local shops".
 4. "evidence" must be 1-2 passages copied EXACTLY from the participant's answers (same words, same spelling, including typos), each a contiguous span of at most 60 words. No paraphrase, no ellipses inside a span.
 5. If they describe how they handle the tension (a rule, a boundary, a checking habit, a change in practice, or something they want institutions to do), summarise it in "response"; otherwise null.
 

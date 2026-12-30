@@ -61,6 +61,7 @@ cache:
     - links
     - n_links
     - n_verified
+    - n_prompt_examples
     - refresh_linked
 
 output:
@@ -76,6 +77,7 @@ output:
       - interview_id
       - n_links
       - n_verified
+      - n_prompt_examples
   columns:
     - link_id
     - interview_id
@@ -92,6 +94,7 @@ output:
     - tech_word
     - n_links
     - n_verified
+    - n_prompt_examples
 
 viewer:
   - liquid: |
@@ -100,6 +103,9 @@ viewer:
       **Access.** Interview section lists packed from `chunks.yml`.
 
       **Assess.** Evidence quotes must appear in the participant's answers.
+
+      `n_prompt_examples` counts links whose benefit or concern exactly
+      matches an example in the prompt. They are kept.
 
       **Address.** Linked evaluations are interview-only. Hold reporting
       until `08_validate` has a coded sheet.
@@ -125,6 +131,7 @@ review:
           - links
           - n_links
           - n_verified
+          - n_prompt_examples
         refresh: true
         row_args:
           interview_id: interview_id
